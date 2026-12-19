@@ -203,3 +203,60 @@ Keep the source CSV unchanged. Treat generated samples and joint solutions as de
 - Position and orientation must both be planned.
 - IK must be solved as a continuous sequence, not as unrelated isolated points.
 - The complete path must be validated before time parameterization and execution.
+
+## 13. Hands-on Python lab: interpolate complete TCP poses
+
+This lab adds quaternion SLERP to the position interpolation exercise. Quaternion order is [x, y, z, w].
+
+```python
+import numpy as np
+
+def unit(q):
+    q = np.asarray(q, dtype=float)
+    n = np.linalg.norm(q)
+    if n < 1e-12:
+        raise ValueError("Zero quaternion")
+    return q / n
+
+def slerp(q0, q1, u):
+    a, b = unit(q0), unit(q1)
+    dot = float(np.dot(a, b))
+    if dot < 0:
+        b, dot = -b, -dot
+    dot = np.clip(dot, -1.0, 1.0)
+    if dot > 0.9995:
+        return unit(a + u * (b - a))
+    theta = np.arccos(dot)
+    return (np.sin((1-u)*theta)*a + np.sin(u*theta)*b) / np.sin(theta)
+
+def interpolate_poses(p0, q0, p1, q1, max_spacing=0.005):
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    if p0.shape != (3,) or p1.shape != (3,) or max_spacing <= 0:
+        raise ValueError("Invalid position or spacing")
+    n = max(1, int(np.ceil(np.linalg.norm(p1-p0)/max_spacing)))
+    return [
+        ((1-u)*p0 + u*p1, slerp(q0, q1, u))
+        for u in np.linspace(0, 1, n+1)
+    ]
+
+if __name__ == "__main__":
+    path = interpolate_poses(
+        [0.30, 0.20, 0.40], [0, 0, 0, 1],
+        [0.50, 0.20, 0.40], [0, 0, 0.70710678, 0.70710678],
+        0.005,
+    )
+    print("Generated poses:", len(path))
+    print("Maximum position interval:",
+          max(np.linalg.norm(path[i+1][0]-path[i][0])
+              for i in range(len(path)-1)))
+    print("Quaternion norms:", [round(np.linalg.norm(q), 8) for _, q in path[:3]])
+```
+
+**Exercises**
+1. Change spacing to 2 mm and calculate the expected pose count.
+2. Add a test that all quaternion norms equal 1 within 1e-9.
+3. Reverse the endpoints and compare the reversed result.
+4. Explain why successful interpolation does not prove IK reachability or collision freedom.
+5. Extend the function to interpolate a list of waypoints without duplicating segment boundary poses.
+
+Expected result for a 200 mm straight segment at 5 mm spacing: 41 poses, including both endpoints.
