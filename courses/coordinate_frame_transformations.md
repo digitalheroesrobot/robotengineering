@@ -436,14 +436,14 @@ Try to solve each problem before checking the answer key in the next section. Us
 
 The CAD frame origin is at (1.0, 2.0, 0.5) m in World and the CAD axes are parallel to the World axes. A point is:
 
-$
+$$
 {}^{C}p =
 \begin{bmatrix}
 0.2 \\
 0.3 \\
 0.1
 \end{bmatrix}
-$
+$$
 
 Calculate its World coordinates.
 
@@ -451,14 +451,14 @@ Calculate its World coordinates.
 
 The CAD frame is rotated +90 degrees about World Z and its origin is at (1.0, 0.0, 0.0) m in World. Transform this CAD point into World:
 
-$
+$$
 {}^{C}p =
 \begin{bmatrix}
 0.1 \\
 0.2 \\
 0.3
 \end{bmatrix}
-$
+$$
 
 Show the rotation and translation separately.
 
@@ -476,7 +476,7 @@ Calculate the CAD-to-Robot transform, ${}^{R}T_C$, and use it to transform the C
 
 A TCP pose is defined in CAD coordinates by:
 
-$
+$$
 {}^{C}T_{TCP} =
 \begin{bmatrix}
 1 & 0 & 0 & 0.1 \\
@@ -484,7 +484,7 @@ $
 0 & 1 & 0 & 0.3 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
-$
+$$
 
 The CAD frame in World has a +90-degree rotation about Z and translation (1.0, 0.0, 0.0) m. Calculate the TCP pose in World. Give both its position and rotation matrix.
 
@@ -506,7 +506,7 @@ The same product is observed by three robots. Explain why one CAD point produces
 
 There is no rotation, so add the CAD origin translation:
 
-$
+$$
 {}^{W}p = {}^{C}p + {}^{W}t_C
 =
 \begin{bmatrix}
@@ -526,7 +526,7 @@ $
 2.3 \\
 0.6
 \end{bmatrix}
-$
+$$
 
 **Answer:** (1.2, 2.3, 0.6) m in World.
 
@@ -534,29 +534,29 @@ $
 
 For a +90-degree rotation about Z:
 
-$
+$$
 {}^{W}R_C =
 \begin{bmatrix}
 0 & -1 & 0 \\
 1 & 0 & 0 \\
 0 & 0 & 1
 \end{bmatrix}
-$
+$$
 
 Rotate the point:
 
-$
+$$
 {}^{W}R_C\,{}^{C}p =
 \begin{bmatrix}
 -0.2 \\
 0.1 \\
 0.3
 \end{bmatrix}
-$
+$$
 
 Then add the CAD origin translation:
 
-$
+$$
 {}^{W}p =
 \begin{bmatrix}
 -0.2 \\
@@ -575,7 +575,7 @@ $
 0.1 \\
 0.3
 \end{bmatrix}
-$
+$$
 
 **Answer:** (0.8, 0.1, 0.3) m in World.
 
@@ -583,25 +583,25 @@ $
 
 Subtract the robot base origin, then rotate by the inverse base rotation:
 
-$
+$$
 {}^{W}p - {}^{W}t_R =
 \begin{bmatrix}
 0.3 \\
 -0.1 \\
 0.2
 \end{bmatrix}
-$
+$$
 
-$
+$$
 {}^{R}R_W = ({}^{W}R_R)^T =
 \begin{bmatrix}
 0 & 1 & 0 \\
 -1 & 0 & 0 \\
 0 & 0 & 1
 \end{bmatrix}
-$
+$$
 
-$
+$$
 {}^{R}p =
 {}^{R}R_W({}^{W}p-{}^{W}t_R)
 =
@@ -610,7 +610,7 @@ $
 -0.3 \\
 0.2
 \end{bmatrix}
-$
+$$
 
 **Answer:** (-0.1, -0.3, 0.2) m in Robot Base.
 
@@ -618,19 +618,19 @@ $
 
 The CAD-to-Robot transform is:
 
-$
+$$
 {}^{R}T_C = ({}^{W}T_R)^{-1}{}^{W}T_C
-$
+$$
 
 Both frames have the same orientation in World, so the relative rotation is identity:
 
-$
+$$
 {}^{R}R_C = I
-$
+$$
 
 The relative translation is:
 
-$
+$$
 {}^{R}t_C =
 ({}^{W}R_R)^T
 ({}^{W}t_C-{}^{W}t_R)
@@ -640,11 +640,11 @@ $
 -0.5 \\
 -0.1
 \end{bmatrix}
-$
+$$
 
 Therefore:
 
-$
+$$
 {}^{R}T_C =
 \begin{bmatrix}
 1 & 0 & 0 & -0.2 \\
@@ -652,11 +652,11 @@ $
 0 & 0 & 1 & -0.1 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
-$
+$$
 
 Transforming the point:
 
-$
+$$
 {}^{R}p =
 \begin{bmatrix}
 0.1 \\
@@ -675,7 +675,7 @@ $
 -0.3 \\
 0.2
 \end{bmatrix}
-$
+$$
 
 **Answer:** The transform is the matrix above, and the point is (-0.1, -0.3, 0.2) m in Robot Base.
 
@@ -683,7 +683,7 @@ $
 
 The TCP position in World is:
 
-$
+$$
 {}^{W}t_{TCP} =
 {}^{W}R_C\,{}^{C}t_{TCP}+{}^{W}t_C
 =
@@ -692,11 +692,11 @@ $
 0.1 \\
 0.3
 \end{bmatrix}
-$
+$$
 
 The TCP orientation in World is the product of the CAD-to-World rotation and the TCP orientation in CAD:
 
-$
+$$
 {}^{W}R_{TCP} =
 {}^{W}R_C\,{}^{C}R_{TCP}
 =
@@ -705,11 +705,11 @@ $
 1 & 0 & 0 \\
 0 & 1 & 0
 \end{bmatrix}
-$
+$$
 
 Thus the complete pose is:
 
-$
+$$
 {}^{W}T_{TCP} =
 \begin{bmatrix}
 0 & 0 & 1 & 0.8 \\
@@ -717,7 +717,7 @@ $
 0 & 1 & 0 & 0.3 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
-$
+$$
 
 **Answer:** Position (0.8, 0.1, 0.3) m and the rotation matrix shown above.
 
@@ -727,7 +727,7 @@ From Test 4, the relative rotation is identity and the relative translation is (
 
 The TCP position in Robot Base is:
 
-$
+$$
 {}^{R}t_{TCP} =
 {}^{R}R_C\,{}^{C}t_{TCP}+{}^{R}t_C
 =
@@ -736,11 +736,11 @@ $
 -0.3 \\
 0.2
 \end{bmatrix}
-$
+$$
 
 The orientation is:
 
-$
+$$
 {}^{R}R_{TCP} =
 {}^{R}R_C\,{}^{C}R_{TCP}
 =
@@ -749,11 +749,11 @@ $
 0 & 0 & -1 \\
 0 & 1 & 0
 \end{bmatrix}
-$
+$$
 
 Therefore:
 
-$
+$$
 {}^{R}T_{TCP} =
 \begin{bmatrix}
 1 & 0 & 0 & -0.1 \\
@@ -761,7 +761,7 @@ $
 0 & 1 & 0 & 0.2 \\
 0 & 0 & 0 & 1
 \end{bmatrix}
-$
+$$
 
 **Answer:** Position (-0.1, -0.3, 0.2) m and the rotation matrix shown above. Euler angles cannot generally be added because 3D rotations are non-commutative and depend on the chosen axis/order convention. Compose matrices or quaternions instead.
 
@@ -775,17 +775,17 @@ The developer mixed coordinate frames. The IK solver expects a target expressed 
 
 Each robot has a different base pose in World. Therefore, each needs its own CAD-to-base transform:
 
-$
+$$
 {}^{R1}T_C=({}^{W}T_{R1})^{-1}{}^{W}T_C
-$
+$$
 
-$
+$$
 {}^{R2}T_C=({}^{W}T_{R2})^{-1}{}^{W}T_C
-$
+$$
 
-$
+$$
 {}^{R3}T_C=({}^{W}T_{R3})^{-1}{}^{W}T_C
-$
+$$
 
 **Answer:** The physical CAD point is identical, but its coordinates differ because each robot base is located and oriented differently. Never reuse Robot 1's base transform for Robot 2 or Robot 3.
 
@@ -808,20 +808,20 @@ Remember these three relationships:
 
 **CAD → World**
 
-$
+$$
 {}^{W}T_C
-$
+$$
 
 **World → Robot Base**
 
-$
+$$
 {}^{R}T_W = ({}^{W}T_R)^{-1}
-$
+$$
 
 **CAD → Robot Base**
 
-$
+$$
 \boxed{{}^{R}T_C = ({}^{W}T_R)^{-1}\,{}^{W}T_C}
-$
+$$
 
 These equations are the foundation of coordinate transformations in a multi-robot painting application.
