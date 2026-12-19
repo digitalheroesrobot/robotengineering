@@ -153,15 +153,16 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | Course | Subject | Main outcome |
 |---|---|---|
 | 1 | [Inverse Kinematics (IK)](#1-ik-inverse-kinematics) | Calculate joint configurations for desired TCP poses. |
-| 2 | [Open3D Crash Course](courses/open3d_crash_course.md) | Process point clouds, meshes, and 3D geometry for robotics. |\n| 3 | [Motion Planning](#3-motion-planning) | Plan feasible robot movement between configurations. |
-| 11 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
-| 4 | [Cartesian Path Planning](courses/cartesian_path_planning.md) | Generate and validate the TCP path for painting. |
-| 5 | [Trajectory Generation and Optimization](courses/trajectory_generation_optimization.md) | Convert a geometric path into a smooth, time-parameterized trajectory. |
-| 6 | [Collision Detection and Avoidance](courses/collision_detection_avoidance.md) | Validate robot motion against itself and the work cell. |
-| 7 | [Robot Calibration, TCP, and Tool Frames](courses/robot_calibration_tcp_tool_frames.md) | Define and validate the physical tool and work-cell frames. |
-| 8 | [ROS 2 and MoveIt 2 Integration](courses/ros2_moveit2_integration.md) | Build a complete planning and execution software workflow. |
-| 9 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
-| 10 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
+| 2 | [Open3D Crash Course](courses/open3d_crash_course.md) | Process point clouds, meshes, and 3D geometry for robotics. |
+| 3 | [Motion Planning](#3-motion-planning) | Plan feasible robot movement between configurations. |
+| 4 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
+| 5 | [Cartesian Path Planning](courses/cartesian_path_planning.md) | Generate and validate the TCP path for painting. |
+| 6 | [Trajectory Generation and Optimization](courses/trajectory_generation_optimization.md) | Convert a geometric path into a smooth, time-parameterized trajectory. |
+| 7 | [Collision Detection and Avoidance](courses/collision_detection_avoidance.md) | Validate robot motion against itself and the work cell. |
+| 8 | [Robot Calibration, TCP, and Tool Frames](courses/robot_calibration_tcp_tool_frames.md) | Define and validate the physical tool and work-cell frames. |
+| 9 | [ROS 2 and MoveIt 2 Integration](courses/ros2_moveit2_integration.md) | Build a complete planning and execution software workflow. |
+| 10 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
+| 11 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
 
 ## How the courses connect
 
