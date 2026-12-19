@@ -152,3 +152,67 @@ The identity matrices are placeholders, not a real tool calibration.
 ## 12. Summary
 
 A robot can only execute a meaningful tool path when its base, flange, TCP, and work-object frames are defined and validated consistently.
+
+## 13. Hands-on Python lab: pivot TCP calibration by least squares
+
+When the tool tip remains fixed while the flange changes orientation, each measurement satisfies:
+
+$$
+R_i t + p_i = c
+$$
+
+Here, t is the TCP offset expressed in the flange frame and c is the fixed pivot point in the measurement frame.
+
+```python
+import numpy as np
+
+def estimate_tcp(rotations, translations):
+    if len(rotations) != len(translations) or len(rotations) < 3:
+        raise ValueError("Need at least three paired poses")
+    A_parts, b_parts = [], []
+    for R, p in zip(rotations, translations):
+        R, p = np.asarray(R, float), np.asarray(p, float)
+        if R.shape != (3, 3) or p.shape != (3,):
+            raise ValueError("Expected 3x3 R and 3D p")
+        A_parts.append(np.hstack((R, -np.eye(3))))
+        b_parts.append(-p)
+    A, b = np.vstack(A_parts), np.concatenate(b_parts)
+    x, _, rank, _ = np.linalg.lstsq(A, b, rcond=None)
+    if rank < 6:
+        raise ValueError("Pose set is degenerate; collect diverse orientations")
+    tcp, pivot = x[:3], x[3:]
+    errors = np.array([
+        np.linalg.norm(R @ tcp + p - pivot)
+        for R, p in zip(rotations, translations)
+    ])
+    return tcp, pivot, errors
+
+if __name__ == "__main__":
+    rng = np.random.default_rng(12)
+    true_tcp = np.array([0.02, -0.01, 0.15])
+    pivot = np.array([0.4, 0.2, 0.5])
+    rotations, translations = [], []
+    for _ in range(25):
+        axis = rng.normal(size=3)
+        axis /= np.linalg.norm(axis)
+        angle = rng.uniform(-np.pi, np.pi)
+        K = np.array([[0, -axis[2], axis[1]],
+                      [axis[2], 0, -axis[0]],
+                      [-axis[1], axis[0], 0]])
+        R = np.eye(3) + np.sin(angle)*K + (1-np.cos(angle))*(K @ K)
+        rotations.append(R)
+        translations.append(pivot - R @ true_tcp)
+    estimate, estimated_pivot, residuals = estimate_tcp(rotations, translations)
+    print("Estimated TCP:", estimate)
+    print("Known TCP:", true_tcp)
+    print("RMS residual (m):", np.sqrt(np.mean(residuals**2)))
+```
+
+**Exercises**
+1. Add 0.5 mm Gaussian noise to the measured translations.
+2. Compare estimated TCP error and RMS residual.
+3. Use nearly identical orientations and observe the rank/conditioning.
+4. Explain why diverse orientations improve calibration.
+5. Construct the 4x4 flange-to-TCP transform and verify its direction.
+
+This is a classroom model. Real tool calibration requires uncertainty analysis, measurement validation, convention checks, and approved commissioning. Never deploy a classroom estimate directly to a production robot.
