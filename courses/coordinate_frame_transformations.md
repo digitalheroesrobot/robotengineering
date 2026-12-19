@@ -36,18 +36,18 @@ The CAD frame is attached to the product model. A painting trajectory generated 
 
 We use the notation:
 
-\[
+$$
 {}^{A}T_{B}
-\]
+$$
 
 Read this as: "the transformation that converts coordinates expressed in frame B into coordinates expressed in frame A."
 
 Examples:
 
-- \({}^{W}T_C\): CAD coordinates to World coordinates.
-- \({}^{W}T_R\): Robot Base coordinates to World coordinates.
-- \({}^{R}T_W\): World coordinates to Robot Base coordinates.
-- \({}^{R}T_C\): CAD coordinates to Robot Base coordinates.
+- ${}^{W}T_C$: CAD coordinates to World coordinates.
+- ${}^{W}T_R$: Robot Base coordinates to World coordinates.
+- ${}^{R}T_W$: World coordinates to Robot Base coordinates.
+- ${}^{R}T_C$: CAD coordinates to Robot Base coordinates.
 
 The superscript is the destination frame; the subscript is the source frame.
 
@@ -55,23 +55,23 @@ The superscript is the destination frame; the subscript is the source frame.
 
 A position expressed in CAD coordinates is:
 
-\[
+$$
 {}^{C}p = \begin{bmatrix}x_C\\y_C\\z_C\end{bmatrix}
-\]
+$$
 
 To express the same point in World coordinates:
 
-\[
+$$
 {}^{W}p = {}^{W}R_C\,{}^{C}p + {}^{W}t_C
-\]
+$$
 
-Here, \({}^{W}R_C\) is the rotation of the CAD axes relative to World, and \({}^{W}t_C\) is the CAD origin's position in World coordinates.
+Here, ${}^{W}R_C$ is the rotation of the CAD axes relative to World, and ${}^{W}t_C$ is the CAD origin's position in World coordinates.
 
 ### Example 1: CAD position to World position
 
 Suppose the CAD frame is rotated 90 degrees around World Z and its origin is at (1.0, 0.0, 0.0) m.
 
-\[
+$$
 {}^{W}R_C =
 \begin{bmatrix}
 0&-1&0\\1&0&0\\0&0&1
@@ -79,17 +79,17 @@ Suppose the CAD frame is rotated 90 degrees around World Z and its origin is at 
 \quad
 {}^{W}t_C =
 \begin{bmatrix}1\\0\\0\end{bmatrix}
-\]
+$$
 
 A CAD point is:
 
-\[
+$$
 {}^{C}p = \begin{bmatrix}0.1\\0.2\\0.3\end{bmatrix}
-\]
+$$
 
 Rotate, then translate:
 
-\[
+$$
 {}^{W}p =
 \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}
 \begin{bmatrix}0.1\\0.2\\0.3\end{bmatrix}
@@ -97,7 +97,7 @@ Rotate, then translate:
 \begin{bmatrix}1\\0\\0\end{bmatrix}
 =
 \begin{bmatrix}0.8\\0.1\\0.3\end{bmatrix}
-\]
+$$
 
 Therefore, the point is (0.8, 0.1, 0.3) m in World coordinates.
 
@@ -105,25 +105,25 @@ Therefore, the point is (0.8, 0.1, 0.3) m in World coordinates.
 
 Rotation and translation can be combined into one 4 × 4 matrix:
 
-\[
+$$
 {}^{A}T_B =
 \begin{bmatrix}
 {}^{A}R_B & {}^{A}t_B\\
 0&0&0&1
 \end{bmatrix}
-\]
+$$
 
 Represent a point using homogeneous coordinates:
 
-\[
+$$
 {}^{B}\tilde p = \begin{bmatrix}x_B\\y_B\\z_B\\1\end{bmatrix}
-\]
+$$
 
 Then:
 
-\[
+$$
 {}^{A}\tilde p = {}^{A}T_B\,{}^{B}\tilde p
-\]
+$$
 
 This matrix applies rotation and translation together.
 
@@ -131,27 +131,27 @@ This matrix applies rotation and translation together.
 
 For a painting application, convert CAD coordinates to World coordinates, then World coordinates to the selected Robot Base frame:
 
-\[
+$$
 {}^{R}T_C = {}^{R}T_W\,{}^{W}T_C
-\]
+$$
 
 The World-to-Robot transformation is the inverse of Robot-to-World:
 
-\[
+$$
 {}^{R}T_W = ({}^{W}T_R)^{-1}
-\]
+$$
 
 Therefore, the key equation is:
 
-\[
+$$
 \boxed{{}^{R}T_C = ({}^{W}T_R)^{-1}\,{}^{W}T_C}
-\]
+$$
 
 For a CAD point:
 
-\[
+$$
 {}^{R}\tilde p = ({}^{W}T_R)^{-1}\,{}^{W}T_C\,{}^{C}\tilde p
-\]
+$$
 
 ### Example 2: World position to Robot Base position
 
@@ -159,30 +159,30 @@ Suppose the World point from Example 1 is (0.8, 0.1, 0.3) m.
 
 The robot base is at (0.5, 0.2, 0.1) m in World and is rotated 90 degrees around World Z.
 
-\[
+$$
 {}^{W}R_R =
 \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix},
 \quad
 {}^{W}t_R = \begin{bmatrix}0.5\\0.2\\0.1\end{bmatrix}
-\]
+$$
 
 The inverse position transformation is:
 
-\[
+$$
 {}^{R}p = ({}^{W}R_R)^T({}^{W}p-{}^{W}t_R)
-\]
+$$
 
-\[
+$$
 {}^{W}p-{}^{W}t_R = \begin{bmatrix}0.3\\-0.1\\0.2\end{bmatrix}
-\]
+$$
 
-\[
+$$
 {}^{R}p =
 \begin{bmatrix}0&1&0\\-1&0&0\\0&0&1\end{bmatrix}
 \begin{bmatrix}0.3\\-0.1\\0.2\end{bmatrix}
 =
 \begin{bmatrix}-0.1\\-0.3\\0.2\end{bmatrix}
-\]
+$$
 
 The point in Robot Base coordinates is (-0.1, -0.3, 0.2) m.
 
@@ -192,28 +192,28 @@ A pose contains both position and orientation. Two TCPs can have the same XYZ po
 
 A homogeneous transform represents both:
 
-\[
+$$
 {}^{A}T_B =
 \begin{bmatrix}{}^{A}R_B&{}^{A}t_B\\0&1\end{bmatrix}
-\]
+$$
 
 If a TCP pose is defined relative to CAD, its pose in Robot Base coordinates is:
 
-\[
+$$
 {}^{R}T_{TCP} = {}^{R}T_C\,{}^{C}T_{TCP}
-\]
+$$
 
 The orientation is composed by multiplying rotation matrices:
 
-\[
+$$
 {}^{R}R_{TCP} = {}^{R}R_C\,{}^{C}R_{TCP}
-\]
+$$
 
 The position is:
 
-\[
+$$
 {}^{R}t_{TCP} = {}^{R}R_C\,{}^{C}t_{TCP}+{}^{R}t_C
-\]
+$$
 
 **Important:** Do not transform Roll, Pitch, and Yaw by simply adding or subtracting their values. Rotation order matters. Convert the orientation to a rotation matrix or quaternion, compose the rotations, and then convert to the required output representation. State the Euler convention explicitly (for example, fixed-axis XYZ or intrinsic XYZ); different conventions produce different results.
 
@@ -221,24 +221,24 @@ The position is:
 
 For:
 
-\[
+$$
 {}^{A}T_B = \begin{bmatrix}R&t\\0&1\end{bmatrix}
-\]
+$$
 
 the inverse is:
 
-\[
+$$
 {}^{B}T_A = \begin{bmatrix}R^T&-R^Tt\\0&1\end{bmatrix}
-\]
+$$
 
-This uses \(R^{-1}=R^T\), which holds for a valid rotation matrix.
+This uses $R^{-1}=R^T$, which holds for a valid rotation matrix.
 
 Examples:
 
-- CAD → World: \({}^{W}T_C\)
-- World → CAD: \(({}^{W}T_C)^{-1}\)
-- Robot Base → World: \({}^{W}T_R\)
-- World → Robot Base: \(({}^{W}T_R)^{-1}\)
+- CAD → World: ${}^{W}T_C$
+- World → CAD: $({}^{W}T_C)^{-1}$
+- Robot Base → World: ${}^{W}T_R$
+- World → Robot Base: $({}^{W}T_R)^{-1}$
 
 ## 9. Practical Python example with NumPy
 
@@ -285,23 +285,23 @@ The @ operator performs matrix multiplication. The rightmost transformation is a
 
 Imagine three robots working on the same product. The product has one pose in World, but each robot has a different base pose.
 
-\[
+$$
 {}^{R1}T_C = ({}^{W}T_{R1})^{-1}{}^{W}T_C
-\]
+$$
 
-\[
+$$
 {}^{R2}T_C = ({}^{W}T_{R2})^{-1}{}^{W}T_C
-\]
+$$
 
-\[
+$$
 {}^{R3}T_C = ({}^{W}T_{R3})^{-1}{}^{W}T_C
-\]
+$$
 
 The same CAD point will generally have different Robot Base coordinates for each robot:
 
-\[
+$$
 {}^{R1}p \ne {}^{R2}p \ne {}^{R3}p
-\]
+$$
 
 This is correct: the physical point is the same, but its coordinate description changes.
 
@@ -310,7 +310,7 @@ This is correct: the physical point is the same, but its coordinate description 
 ## 11. Common mistakes
 
 1. **Mixing frames:** Never use a World-frame target as a Robot Base-frame target without conversion.
-2. **Reversing multiplication order:** In general, \(AB \ne BA\).
+2. **Reversing multiplication order:** In general, $AB \ne BA$.
 3. **Adding Euler angles:** Compose rotations as matrices or quaternions.
 4. **Mixing units:** Use meters consistently; convert CAD millimeters to meters when necessary.
 5. **Ignoring CAD placement:** The CAD model origin and orientation must be correctly related to World.
@@ -367,20 +367,20 @@ Remember these three relationships:
 
 **CAD → World**
 
-\[
+$$
 {}^{W}T_C
-\]
+$$
 
 **World → Robot Base**
 
-\[
+$$
 {}^{R}T_W = ({}^{W}T_R)^{-1}
-\]
+$$
 
 **CAD → Robot Base**
 
-\[
+$$
 \boxed{{}^{R}T_C = ({}^{W}T_R)^{-1}\,{}^{W}T_C}
-\]
+$$
 
 These equations are the foundation of coordinate transformations in a multi-robot painting application.
