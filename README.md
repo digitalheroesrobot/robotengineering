@@ -129,3 +129,15 @@ The TCP follows a specified geometric path, such as a straight line.
 - Execution: Both approaches ultimately produce joint-space trajectories for the robot controller.
 
 Cartesian Space describes where the robot's tool should move. Joint Space describes how the robot's joints must move to achieve that movement.
+
+---
+
+## 3. Coordinate-Frame Transformations
+
+Learn how to transform positions and complete poses between the World, Robot Base, and CAD/Product coordinate frames.
+
+This course includes homogeneous transformation matrices, rotation and translation, inverse transformations, multi-robot examples, practical Python/NumPy code, and exercises.
+
+**Key application:** Convert a CAD-generated painting trajectory into the coordinate frame of the selected robot before running IK and motion planning.
+
+[Start the Coordinate-Frame Transformations Course](courses/coordinate_frame_transformations.md)
