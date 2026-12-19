@@ -137,3 +137,56 @@ A sequential station workflow should explicitly represent states such as waiting
 ## 11. Summary
 
 Multi-robot integration requires consistent frames, independent robot planning, shared collision validation, and explicit scheduling. A collection of individually successful robot plans is not automatically a safe multi-robot program.
+
+## 13. Hands-on Python lab: transform a product pose into multiple robot bases
+
+The same product pose has different coordinates in each robot base frame. This lab uses NumPy homogeneous transforms.
+
+```python
+import numpy as np
+
+def transform(R, p):
+    R, p = np.asarray(R, float), np.asarray(p, float)
+    if R.shape != (3, 3) or p.shape != (3,):
+        raise ValueError("Expected 3x3 rotation and 3D translation")
+    T = np.eye(4)
+    T[:3, :3], T[:3, 3] = R, p
+    return T
+
+def check_transform(T, tol=1e-8):
+    T = np.asarray(T, float)
+    if T.shape != (4, 4):
+        raise ValueError("Transform must be 4x4")
+    R = T[:3, :3]
+    if not np.allclose(R.T @ R, np.eye(3), atol=tol):
+        raise ValueError("Rotation is not orthonormal")
+    if not np.isclose(np.linalg.det(R), 1.0, atol=tol):
+        raise ValueError("Rotation determinant must be +1")
+    if not np.allclose(T[3], [0, 0, 0, 1], atol=tol):
+        raise ValueError("Invalid homogeneous bottom row")
+
+def product_in_robot(T_world_robot, T_world_product):
+    check_transform(T_world_robot)
+    check_transform(T_world_product)
+    return np.linalg.inv(T_world_robot) @ T_world_product
+
+if __name__ == "__main__":
+    I = np.eye(3)
+    T_WP = transform(I, [1.2, 0.3, 0.8])
+    bases = {
+        "Robot1": transform(I, [0.0, 0.0, 0.0]),
+        "Robot2": transform(I, [0.5, -0.4, 0.0]),
+        "Robot3": transform(I, [1.0, 0.2, 0.0]),
+    }
+    for name, T_WR in bases.items():
+        T_RP = product_in_robot(T_WR, T_WP)
+        print(name, "product origin:", T_RP[:3, 3])
+        np.testing.assert_allclose(T_WR @ T_RP, T_WP)
+```
+
+**Exercises**
+1. Rotate Robot2's base by 90 degrees around World Z.
+2. Add a fourth robot.
+3. Verify the round trip from Robot frame back to World.
+4. Explain why transforming XYZ alone loses product orientation.
+5. Implement a sequential station scheduler with explicit READY, RUNNING, COMPLETE, and FAILED states. The next robot must not start until the previous task reports verified completion.
