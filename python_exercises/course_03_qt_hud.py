@@ -16,25 +16,11 @@ from __future__ import annotations
 
 import math
 import os
-import random
 import sys
 from dataclasses import dataclass
 
 
-def clamp_percent(value: float) -> int:
-    """Clamp a numeric progress value to the inclusive range 0..100."""
-    if not math.isfinite(value):
-        raise ValueError("progress must be finite")
-    return max(0, min(100, round(value)))
-
-
-def format_metric(value: float, unit: str, decimals: int = 1) -> str:
-    """Format a finite metric for display."""
-    if not math.isfinite(value):
-        return "--"
-    if decimals < 0 or decimals > 6:
-        raise ValueError("decimals must be between 0 and 6")
-    return f"{value:.{decimals}f} {unit}".strip()
+from course_03_qt_hud_helpers import clamp_percent, format_metric
 
 
 @dataclass
@@ -329,6 +315,9 @@ class RobotHud(QMainWindow):
         """)
 
     def start_simulation(self) -> None:
+        if self.telemetry.painting_progress >= 100:
+            self.telemetry.painting_progress = 0
+            self.tick = 0
         self.telemetry.running = True
         self.telemetry.paused = False
         self.process_label.setText("Simulation running")
@@ -400,6 +389,7 @@ class RobotHud(QMainWindow):
             self.process_label.setText("Simulation complete")
             self.mode_card.set_value("COMPLETE")
             self.start_button.setEnabled(True)
+            self.pause_button.setEnabled(False)
             self.pause_button.setEnabled(False)
             self.stop_button.setEnabled(False)
 
