@@ -20,7 +20,7 @@ Think of IK as answering this question:
 
 How should the robot bend and rotate its joints to reach the target position?
 
-## 2. Motion Planning
+## 3. Motion Planning
 Motion Planning determines how the robot should move from its current position to its target position.
 
 Unlike IK, which calculates the joint configuration for a target point, Motion Planning calculates a path between two configurations.
@@ -132,7 +132,7 @@ Cartesian Space describes where the robot's tool should move. Joint Space descri
 
 ---
 
-## 3. Coordinate-Frame Transformations
+## 4. Coordinate-Frame Transformations
 
 Learn how to transform positions and complete poses between the World, Robot Base, and CAD/Product coordinate frames.
 
@@ -153,8 +153,8 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | Course | Subject | Main outcome |
 |---|---|---|
 | 1 | [Inverse Kinematics (IK)](#1-ik-inverse-kinematics) | Calculate joint configurations for desired TCP poses. |
-| 2 | [Motion Planning](#2-motion-planning) | Plan feasible robot movement between configurations. |
-| 3 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
+| 2 | [Open3D Crash Course](courses/open3d_crash_course.md) | Process point clouds, meshes, and 3D geometry for robotics. |\n| 3 | [Motion Planning](#3-motion-planning) | Plan feasible robot movement between configurations. |
+| 11 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
 | 4 | [Cartesian Path Planning](courses/cartesian_path_planning.md) | Generate and validate the TCP path for painting. |
 | 5 | [Trajectory Generation and Optimization](courses/trajectory_generation_optimization.md) | Convert a geometric path into a smooth, time-parameterized trajectory. |
 | 6 | [Collision Detection and Avoidance](courses/collision_detection_avoidance.md) | Validate robot motion against itself and the work cell. |
@@ -205,9 +205,9 @@ The capstone should be completed in simulation before any hardware commissioning
 
 ## Python practice labs
 
-Courses 4–10 now include additional hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+Courses 5–11 now include additional hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
-- Cartesian position interpolation and quaternion SLERP.
+- Open3D point-cloud processing, filtering, segmentation, registration, and 3D geometry inspection.\n- Cartesian position interpolation and quaternion SLERP.
 - Quintic trajectory profiles and velocity/acceleration checks.
 - Basic AABB collision geometry and clearance tests.
 - Least-squares pivot calibration for TCP estimation.
@@ -217,5 +217,5 @@ Courses 4–10 now include additional hands-on Python labs, student tasks, and i
 
 Most mathematical exercises use Python and NumPy. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
 
-Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 3's standalone RPY/quaternion script and tests are in `python_exercises/`.
+Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 4's standalone RPY/quaternion script and tests are in `python_exercises/`.
 
