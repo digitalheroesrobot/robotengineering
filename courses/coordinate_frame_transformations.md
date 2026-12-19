@@ -740,16 +740,17 @@ $$
 
 The orientation is:
 
-$$
-{}^{R}R_{TCP} =
-{}^{R}R_C\,{}^{C}R_{TCP}
+$
+{}^{R}R_{TCP}
+=
+{}^{R}R_C \cdot {}^{C}R_{TCP}
 =
 \begin{bmatrix}
 1 & 0 & 0 \\
 0 & 0 & -1 \\
 0 & 1 & 0
 \end{bmatrix}
-$$
+$
 
 Therefore:
 
