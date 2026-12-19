@@ -1,4 +1,4 @@
-# Course 9: ROS 2 and MoveIt 2 Integration for Robot Applications
+# Course 10: ROS 2 and MoveIt 2 Integration for Robot Applications
 
 ## Learning objectives
 
