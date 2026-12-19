@@ -217,5 +217,5 @@ Courses 4–10 now include additional hands-on Python labs, student tasks, and i
 
 Most mathematical exercises use Python and NumPy. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
 
-Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document.
+Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 3's standalone RPY/quaternion script and tests are in `python_exercises/`.
 
