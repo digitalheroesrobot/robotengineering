@@ -1,4 +1,4 @@
-# Course 5: Cartesian Path Planning for Robotic Painting
+# Course 6: Cartesian Path Planning for Robotic Painting
 
 ## Learning objectives
 
