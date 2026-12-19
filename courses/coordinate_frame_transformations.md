@@ -1019,3 +1019,194 @@ Before using an orientation in IK or motion planning:
 - Remember that a valid orientation does not prove that the TCP pose is reachable or collision-free.
 
 For the OpenArmX painting workflow, preserve the existing frame-transform sequence. RPY-to-quaternion conversion changes the orientation representation, not the coordinate frame.
+
+
+## 19. Worked orientation examples
+
+All examples below use the fixed-axis XYZ convention from Section 18.2 and quaternion order (x, y, z, w). Angles are shown in degrees for readability; convert them to radians before using the Python functions.
+
+### Example 1: No rotation
+
+Input RPY: (0°, 0°, 0°).
+
+The orientation is unchanged, so:
+
+$$q=(0,0,0,1)$$
+
+This is the identity quaternion. It is the quaternion equivalent of the identity rotation matrix.
+
+### Example 2: Roll only
+
+Input RPY: (90°, 0°, 0°).
+
+$$q=(\sin45^\circ,0,0,\cos45^\circ)$$
+
+$$q\approx(0.707107,0,0,0.707107)$$
+
+Only the quaternion X component and scalar component are nonzero because the rotation is about X.
+
+### Example 3: Pitch only
+
+Input RPY: (0°, 90°, 0°).
+
+$$q\approx(0,0.707107,0,0.707107)$$
+
+Only the quaternion Y component and scalar component are nonzero.
+
+### Example 4: Yaw only
+
+Input RPY: (0°, 0°, 90°).
+
+$$q\approx(0,0,0.707107,0.707107)$$
+
+Only the quaternion Z component and scalar component are nonzero.
+
+### Example 5: Negative yaw
+
+Input RPY: (0°, 0°, -90°).
+
+$$q\approx(0,0,-0.707107,0.707107)$$
+
+The negative Z component indicates rotation in the opposite direction around the Z axis.
+
+### Example 6: Combined orientation
+
+Input RPY: (30°, -20°, 90°).
+
+The three rotations are combined according to the declared convention. Do not calculate three independent single-axis quaternions and add their components. Use the conversion equations or a correctly ordered quaternion product.
+
+Run the script to print the numerical quaternion and convert it back to RPY.
+
+### Example 7: Full-turn equivalence
+
+A yaw of 360° is physically the same orientation as 0°. Their quaternions may differ by sign depending on the angle representation:
+
+$$q(0^\circ)=(0,0,0,1)$$
+$$q(360^\circ)=(0,0,0,-1)$$
+
+These quaternions represent the same rotation because (q) and (-q) are equivalent.
+
+### Example 8: Normalize a measured quaternion
+
+Suppose a sensor or calculation gives:
+
+$$q=(0.2,0.3,0.1,0.9)$$
+
+Its norm is:
+
+$$\|q\|=\sqrt{0.2^2+0.3^2+0.1^2+0.9^2}$$
+
+Divide every component by this norm to obtain a unit quaternion. The Python exercise prints the normalized result. A zero quaternion cannot be normalized and must be rejected.
+
+### Example 9: Convert degrees to radians
+
+For a 90° yaw:
+
+$$90^\circ=90\frac{\pi}{180}=\frac{\pi}{2}\text{ radians}$$
+
+Python:
+
+~~~python
+import math
+yaw_deg = 90.0
+yaw_rad = math.radians(yaw_deg)
+print(yaw_rad)  # 1.5707963267948966
+~~~
+
+Passing 90 directly to a function that expects radians is a serious unit error.
+
+### Example 10: Compare orientations with quaternion dot product
+
+For normalized quaternions (q_1) and (q_2), the absolute dot product is:
+
+$$d=|q_1\cdot q_2|$$
+
+If (d=1), they represent the same orientation (within numerical precision). The absolute value is important because (q) and (-q) represent the same rotation.
+
+### Example 11: Why RPY addition fails
+
+Consider two separate rotations: first rotate about X, then rotate about Y. In general:
+
+$$R_y(\beta)R_x(\alpha)\ne R_x(\alpha)R_y(\beta)$$
+
+The order changes the resulting orientation. Adding the angle triples discards this order information. Compose rotation matrices or quaternions instead.
+
+### Example 12: Transforming a product orientation into a robot frame
+
+Suppose a product orientation is known in World and the robot base orientation is also known in World. The product orientation relative to the robot base is:
+
+$$
+{}^{R}R_C=({}^{W}R_R)^T{}^{W}R_C
+$$
+
+The equivalent operation with quaternions is the inverse robot-base orientation composed with the product orientation, using a multiplication convention consistent with the matrix equation. Convert the result to RPY only if a human-readable display or an API requires it.
+
+### Example 13: RPY display versus quaternion computation
+
+A user interface may display:
+
+- Roll = 30°
+- Pitch = -20°
+- Yaw = 90°
+
+A ROS pose message may carry the same orientation as:
+
+- orientation.x
+- orientation.y
+- orientation.z
+- orientation.w
+
+These are two representations of one orientation. The message's frame ID and timestamp still matter; converting the four numbers does not transform the orientation into another coordinate frame.
+
+### Example 14: Painting tool orientation
+
+A painting TCP must maintain a defined orientation relative to the product surface. If the product moves or rotates, the target TCP orientation must be transformed with the product frame. Reusing the same numeric RPY values in a different frame may point the spray tool in the wrong physical direction.
+
+The correct sequence is: identify the source frame, compose the frame rotations, then convert to the representation expected by the planning interface.
+
+### Example 15: Pitch near the singularity
+
+Try pitch values 89°, 89.9°, 90°, and 90.1° while holding roll and yaw fixed. Observe that Euler-angle extraction becomes sensitive near ±90°. The quaternion remains a valid orientation representation, although the RPY values recovered at the singularity are not unique.
+
+### Example 16: Quaternion sign equivalence
+
+Given a normalized quaternion:
+
+$$q=(x,y,z,w)$$
+
+the quaternion:
+
+$$-q=(-x,-y,-z,-w)$$
+
+represents the same physical rotation. When comparing quaternions, use the absolute dot product or compare the represented rotation matrices, not a component-by-component equality test.
+
+## 20. Expanded Python example catalogue
+
+Run the interactive catalogue:
+
+~~~bash
+python python_exercises/course_03_rpy_quaternion.py
+~~~
+
+The program now prints examples for identity orientation, pure roll, pure pitch, positive yaw, negative yaw, a combined orientation, a full 360° turn, normalization of a non-unit quaternion, round-trip conversion, and orientation equivalence. It also demonstrates why RPY values must not be naively added.
+
+Run all tests:
+
+~~~bash
+python -m unittest discover -s python_exercises -p 'test_course_03_rpy_quaternion.py' -v
+~~~
+
+### Additional student assignments
+
+1. Change the pure roll example from +90° to -45°. Predict which quaternion component changes sign.
+2. Change pure pitch to +30° and -30°. Compare the resulting quaternions.
+3. Enter yaw = 180° and yaw = -180°. Explain why both describe the same orientation.
+4. Compare the quaternions for yaw = 0° and yaw = 360° using the absolute dot product.
+5. Generate 1,000 random RPY triples away from the pitch singularity. Convert each to a quaternion and back; measure the maximum orientation error.
+6. Generate random unit quaternions, convert them to RPY and back, and compare orientation equivalence rather than raw quaternion components.
+7. Compose two rotations in both orders. Show that reversing the order generally changes the result.
+8. Transform a product orientation from World into Robot Base coordinates using the robot-base inverse rotation.
+9. Add CSV input so the program reads RPY degrees from each row and writes quaternion components.
+10. Add input validation for missing columns, non-finite values, and ambiguous units.
+
+**Engineering reminder:** These are mathematical orientation exercises. A correct conversion does not prove that a robot pose is reachable, collision-free, calibrated, or safe to execute.
