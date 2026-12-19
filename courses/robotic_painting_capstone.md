@@ -1,4 +1,4 @@
-# Course 10: Integrated Robotic Painting Capstone
+# Course 11: Integrated Robotic Painting Capstone
 
 ## Project objective
 
