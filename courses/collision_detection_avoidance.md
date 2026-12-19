@@ -1,4 +1,4 @@
-# Course 6: Collision Detection and Avoidance for Robotics
+# Course 7: Collision Detection and Avoidance for Robotics
 
 ## Learning objectives
 
