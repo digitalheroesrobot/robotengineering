@@ -1,4 +1,4 @@
-# Course 4: Coordinate-Frame Transformations for Robotics
+# Course 5: Coordinate-Frame Transformations for Robotics
 
 ## Learning objectives
 
