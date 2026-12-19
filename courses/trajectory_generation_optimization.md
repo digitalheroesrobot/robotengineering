@@ -1,4 +1,4 @@
-# Course 6: Robot Trajectory Generation and Optimization
+# Course 7: Robot Trajectory Generation and Optimization
 
 ## Learning objectives
 
