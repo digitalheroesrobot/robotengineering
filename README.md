@@ -203,3 +203,19 @@ For each course:
 
 The capstone should be completed in simulation before any hardware commissioning. Hardware work must follow the robot manufacturer's requirements and the site's approved safety procedures.
 
+## Python practice labs
+
+Courses 4–10 now include additional hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+
+- Cartesian position interpolation and quaternion SLERP.
+- Quintic trajectory profiles and velocity/acceleration checks.
+- Basic AABB collision geometry and clearance tests.
+- Least-squares pivot calibration for TCP estimation.
+- A ROS 2 joint-state subscriber using `rclpy`.
+- Homogeneous-transform calculations for multiple robot bases.
+- An integrated painting-path validation scaffold with unit tests.
+
+Most mathematical exercises use Python and NumPy. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
+
+Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document.
+
