@@ -20,6 +20,14 @@ Think of IK as answering this question:
 
 How should the robot bend and rotate its joints to reach the target position?
 
+## 2. Open3D Crash Course
+
+Learn practical 3D data processing for robotics with Open3D: point clouds, triangle meshes, filtering, voxel downsampling, surface normals, RANSAC plane segmentation, DBSCAN clustering, bounding boxes, rigid transformations, and point-cloud registration.
+
+**Key application:** Process and inspect depth-camera or scanned product geometry before calibration, collision modeling, and robot motion planning.
+
+[Start the Open3D Crash Course](courses/open3d_crash_course.md)
+
 ## 3. Motion Planning
 Motion Planning determines how the robot should move from its current position to its target position.
 
