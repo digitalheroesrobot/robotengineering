@@ -134,3 +134,114 @@ Set numeric tolerances from the robot, tool, process, and project requirements. 
 ## 7. Final engineering principle
 
 A successful robotic painting system is not simply a robot that can reach a list of points. It is a validated chain from correctly defined product geometry and coordinate frames through continuous kinematics, collision-free planning, time-parameterized motion, calibrated tooling, and monitored execution.
+
+## 13. Hands-on Python lab: an integrated, testable painting-path pipeline
+
+This capstone builds a small, executable foundation for path validation, sampling, and frame conversion. It intentionally does not fake IK or collision results; those stages must be connected to the actual robot model and planning scene.
+
+Install NumPy:
+
+```bash
+python -m pip install numpy
+```
+
+Save as `painting_pipeline.py`:
+
+```python
+import numpy as np
+
+def validate_path(points):
+    points = np.asarray(points, dtype=float)
+    errors = []
+    if points.ndim != 2 or points.shape[1] != 3:
+        errors.append("Expected an N x 3 XYZ array")
+    elif len(points) < 2:
+        errors.append("At least two points are required")
+    elif not np.all(np.isfinite(points)):
+        errors.append("Path contains NaN or infinity")
+    return {"pass": not errors, "errors": errors}
+
+def sample_polyline(points, max_spacing):
+    points = np.asarray(points, dtype=float)
+    report = validate_path(points)
+    if not report["pass"]:
+        raise ValueError("; ".join(report["errors"]))
+    if max_spacing <= 0:
+        raise ValueError("max_spacing must be positive")
+    output = [points[0]]
+    for a, b in zip(points[:-1], points[1:]):
+        count = max(1, int(np.ceil(np.linalg.norm(b-a)/max_spacing)))
+        output.extend(a + (b-a)*(i/count) for i in range(1, count+1))
+    return np.asarray(output)
+
+def transform_points(T_target_source, points):
+    T = np.asarray(T_target_source, dtype=float)
+    points = np.asarray(points, dtype=float)
+    if T.shape != (4, 4) or points.ndim != 2 or points.shape[1] != 3:
+        raise ValueError("Expected 4x4 transform and N x 3 points")
+    homogeneous = np.column_stack((points, np.ones(len(points))))
+    return (T @ homogeneous.T).T[:, :3]
+
+if __name__ == "__main__":
+    source = np.array([[0.30, 0.20, 0.40],
+                       [0.40, 0.20, 0.42],
+                       [0.50, 0.20, 0.40]])
+    report = validate_path(source)
+    if not report["pass"]:
+        raise RuntimeError(report["errors"])
+
+    sampled = sample_polyline(source, 0.005)
+    T_robot_product = np.eye(4)
+    T_robot_product[:3, 3] = [0.1, -0.2, 0.0]
+    robot_path = transform_points(T_robot_product, sampled)
+
+    intervals = np.linalg.norm(np.diff(sampled, axis=0), axis=1)
+    print("Source points:", len(source))
+    print("Sampled points:", len(sampled))
+    print("Maximum spacing:", float(np.max(intervals)))
+    print("First robot-frame point:", robot_path[0])
+```
+
+Save as `test_painting_pipeline.py`:
+
+```python
+import unittest
+import numpy as np
+from painting_pipeline import validate_path, sample_polyline, transform_points
+
+class PipelineTests(unittest.TestCase):
+    def test_rejects_nan(self):
+        self.assertFalse(validate_path([[0, 0, 0], [np.nan, 0, 0]])["pass"])
+
+    def test_spacing(self):
+        path = sample_polyline([[0, 0, 0], [0.1, 0, 0]], 0.002)
+        step = np.linalg.norm(np.diff(path, axis=0), axis=1)
+        self.assertLessEqual(float(step.max()), 0.002 + 1e-12)
+
+    def test_translation(self):
+        T = np.eye(4)
+        T[:3, 3] = [1, 2, 3]
+        np.testing.assert_allclose(transform_points(T, [[0, 0, 0]])[0],
+                                   [1, 2, 3])
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+Run both scripts:
+
+```bash
+python painting_pipeline.py
+python -m unittest -v
+```
+
+**Further assignments**
+1. Add CSV loading with required-column, unit, and numeric validation.
+2. Add quaternion orientation validation and interpolation.
+3. Add transform round-trip tests.
+4. Integrate the real IK solver and record one result for every requested pose.
+5. Integrate the real collision checker and report the first invalid sample.
+6. Validate joint position, velocity, acceleration, and trajectory timestamps.
+7. Make the pipeline fail closed: missing or unknown validation results must never be treated as PASS.
+
+Final report: record input identity, frame conventions, source/generated point counts, IK and collision results, trajectory checks, software versions, and limitations. Distinguish simulation evidence from hardware commissioning.
