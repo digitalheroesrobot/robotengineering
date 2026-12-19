@@ -6,7 +6,7 @@ By the end of this crash course, you should be able to:
 
 - Explain what a point cloud and a triangle mesh represent.
 - Load, inspect, visualize, and save 3D geometry with Open3D.
-- Clean and downsample a point clouds while preserving useful shape information.
+- Clean and downsample point clouds while preserving useful shape information.
 - Estimate surface normals and segment simple geometric structures.
 - Register two point clouds and interpret the transformation.
 - Measure distances and compute axis-aligned and oriented bounding boxes.
