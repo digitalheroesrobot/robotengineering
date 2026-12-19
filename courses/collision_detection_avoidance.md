@@ -142,3 +142,52 @@ For a multi-robot cell, check robot-to-robot interference and shared-object moti
 ## 12. Summary
 
 Reliable collision validation depends on an accurate scene, appropriate collision geometry, explicit contact rules, and checks along the complete motion. Software planning is one layer of a broader machine-safety system.
+
+## 13. Hands-on Python lab: axis-aligned collision detection
+
+This AABB exercise teaches overlap testing. It is not a replacement for a robot collision library, continuous collision detection, or a safety-rated system.
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Box:
+    low: tuple
+    high: tuple
+    name: str
+
+    def validate(self):
+        if len(self.low) != 3 or len(self.high) != 3:
+            raise ValueError("Bounds must have three coordinates")
+        if any(a >= b for a, b in zip(self.low, self.high)):
+            raise ValueError("Each low bound must be below high bound")
+
+def intersects(a, b, clearance=0.0):
+    a.validate()
+    b.validate()
+    if clearance < 0:
+        raise ValueError("Clearance cannot be negative")
+    for axis in range(3):
+        if a.high[axis] + clearance < b.low[axis]:
+            return False
+        if b.high[axis] + clearance < a.low[axis]:
+            return False
+    return True
+
+if __name__ == "__main__":
+    link = Box((0, 0, 0), (0.2, 0.1, 0.1), "wrist_link")
+    fixture = Box((0.19, 0, 0), (0.4, 0.2, 0.2), "fixture")
+    product = Box((0.5, 0, 0), (0.8, 0.3, 0.3), "product")
+    for obj in (fixture, product):
+        print(link.name, "vs", obj.name, intersects(link, obj))
+```
+
+**Exercises**
+1. Move the fixture 20 mm farther away. Does the collision result change?
+2. Add a 10 mm clearance requirement.
+3. Check a list of obstacles and return every intersecting object name.
+4. Explain why AABBs may produce false positives for rotated meshes.
+5. Explain why discrete path samples can miss a collision between samples.
+6. Design a report containing the first colliding path index and object pair.
+
+Use a real planning-scene collision checker for robot links and meshes in the later MoveIt lab.
