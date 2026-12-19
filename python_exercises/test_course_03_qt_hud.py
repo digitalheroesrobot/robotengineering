@@ -3,7 +3,7 @@
 import math
 import unittest
 
-from course_03_qt_hud import clamp_percent, format_metric
+from course_03_qt_hud_helpers import clamp_percent, format_metric
 
 
 class HudHelperTests(unittest.TestCase):
