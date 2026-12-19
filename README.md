@@ -31,7 +31,7 @@ For example:
 - Obstacles: Product, surrounding structures, and other objects.
 - Constraints: Joint limits and collision avoidance.
 
-<img width="81" height="81" alt="image" src="https://github.com/user-attachments/assets/a31070db-916e-4cc8-addd-7686cc9ad0c9" />
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/a31070db-916e-4cc8-addd-7686cc9ad0c9" />
 
 The planner searches for a collision-free path that allows the robot to reach its destination.
 
@@ -71,5 +71,44 @@ Send the calculated joint trajectory to the robot controller for execution.
 
 ## Two different planning approaches.
 
+### A. Initial Approach Movement
 
+Use conventional Joint-Space Motion Planning, such as RRT or RRTConnect.
+
+The robot moves from its current position to the painting start position while avoiding obstacles.
+
+### B. Actual Painting Movement
+
+Use Cartesian Path Planning.
+
+The TCP follows the specified painting trajectory while maintaining the required distance and orientation relative to the product surface.
+
+During painting, the TCP must follow the product surface accurately. Ordinary joint-space planning does not necessarily preserve the desired TCP path.
+
+Therefore, Cartesian planning is generally more appropriate for the actual painting process.
+#### One important technical distinction: 
+
+IK alone does not guarantee a continuous, collision-free trajectory. 
+
+Every waypoint may be reachable individually while the movement between consecutive waypoints is not feasible. Therefore, continuous-path validation is essential.
+
+#### what is a path in joint space?
+
+A path in joint space is the sequence of joint angles that a robot follows to move from its starting position to its destination.
+
+Instead of describing the robot's movement using TCP coordinates (X, Y, Z, Roll, Pitch, Yaw), we describe it using the angles of its seven joints.
+
+- There are two ways to describe a robot's movement.
+
+  1. Cartesian Space
+
+Describes where the TCP is located and which direction it faces.
+
+Example: X = 0.35 m, Y = 0.65 m, Z = 0.40 m.
+
+  2. Joint Space
+
+Describes the rotation angle of every robot joint.
+
+Example: J1 = 20°, J2 = -35°, J3 = 45°, etc.
 
