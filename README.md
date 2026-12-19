@@ -28,7 +28,15 @@ Learn practical 3D data processing for robotics with Open3D: point clouds, trian
 
 [Start the Open3D Crash Course](courses/open3d_crash_course.md)
 
-## 3. Motion Planning
+## 3. PyQt6 and PySide6 HUD Design Crash Course
+
+Learn to build professional desktop robot-control HUDs with Python and Qt 6. Topics include dark operator dashboards, reusable widgets, responsive layouts, Qt Style Sheets, signals and slots, QTimer, worker threads, Qt Designer, and optional PyQtGraph visualization.
+
+**Key application:** Build a responsive simulation dashboard for robot status, joint positions, trajectory progress, alarms, and process telemetry without coupling the user interface to the robot-control loop.
+
+[Start the PyQt6 / PySide6 HUD Design Course](courses/qt_hud_design_crash_course.md)
+
+## 4. Motion Planning
 Motion Planning determines how the robot should move from its current position to its target position.
 
 Unlike IK, which calculates the joint configuration for a target point, Motion Planning calculates a path between two configurations.
@@ -140,7 +148,7 @@ Cartesian Space describes where the robot's tool should move. Joint Space descri
 
 ---
 
-## 4. Coordinate-Frame Transformations
+## 5. Coordinate-Frame Transformations
 
 Learn how to transform positions and complete poses between the World, Robot Base, and CAD/Product coordinate frames.
 
@@ -162,15 +170,16 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 |---|---|---|
 | 1 | [Inverse Kinematics (IK)](#1-ik-inverse-kinematics) | Calculate joint configurations for desired TCP poses. |
 | 2 | [Open3D Crash Course](courses/open3d_crash_course.md) | Process point clouds, meshes, and 3D geometry for robotics. |
-| 3 | [Motion Planning](#3-motion-planning) | Plan feasible robot movement between configurations. |
-| 4 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
-| 5 | [Cartesian Path Planning](courses/cartesian_path_planning.md) | Generate and validate the TCP path for painting. |
-| 6 | [Trajectory Generation and Optimization](courses/trajectory_generation_optimization.md) | Convert a geometric path into a smooth, time-parameterized trajectory. |
-| 7 | [Collision Detection and Avoidance](courses/collision_detection_avoidance.md) | Validate robot motion against itself and the work cell. |
-| 8 | [Robot Calibration, TCP, and Tool Frames](courses/robot_calibration_tcp_tool_frames.md) | Define and validate the physical tool and work-cell frames. |
-| 9 | [ROS 2 and MoveIt 2 Integration](courses/ros2_moveit2_integration.md) | Build a complete planning and execution software workflow. |
-| 10 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
-| 11 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
+| 3 | [PyQt6 and PySide6 HUD Design](courses/qt_hud_design_crash_course.md) | Build responsive Python desktop interfaces for robot monitoring and simulation. |
+| 4 | [Motion Planning](#4-motion-planning) | Plan feasible robot movement between configurations. |
+| 5 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
+| 6 | [Cartesian Path Planning](courses/cartesian_path_planning.md) | Generate and validate the TCP path for painting. |
+| 7 | [Trajectory Generation and Optimization](courses/trajectory_generation_optimization.md) | Convert a geometric path into a smooth, time-parameterized trajectory. |
+| 8 | [Collision Detection and Avoidance](courses/collision_detection_avoidance.md) | Validate robot motion against itself and the work cell. |
+| 9 | [Robot Calibration, TCP, and Tool Frames](courses/robot_calibration_tcp_tool_frames.md) | Define and validate the physical tool and work-cell frames. |
+| 10 | [ROS 2 and MoveIt 2 Integration](courses/ros2_moveit2_integration.md) | Build a complete planning and execution software workflow. |
+| 11 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
+| 12 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
 
 ## How the courses connect
 
@@ -214,7 +223,7 @@ The capstone should be completed in simulation before any hardware commissioning
 
 ## Python practice labs
 
-Course 2 and Courses 5–11 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+Courses 2–3 and Courses 6–12 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
 - Open3D point-cloud processing, filtering, segmentation, registration, and 3D geometry inspection.\n- Cartesian position interpolation and quaternion SLERP.
 - Quintic trajectory profiles and velocity/acceleration checks.
@@ -224,7 +233,7 @@ Course 2 and Courses 5–11 include hands-on Python labs, student tasks, and imp
 - Homogeneous-transform calculations for multiple robot bases.
 - An integrated painting-path validation scaffold with unit tests.
 
-Most mathematical exercises use Python and NumPy. The Open3D lab additionally requires the `open3d` package. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
+Most mathematical exercises use Python and NumPy. The Open3D lab additionally requires the `open3d` package. The HUD lab requires either `PySide6` or `PyQt6`. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
 
-Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 4's standalone RPY/quaternion script and tests are in `python_exercises/`.
+Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 5's standalone RPY/quaternion script and tests are in `python_exercises/`.
 
