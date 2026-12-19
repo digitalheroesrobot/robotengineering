@@ -31,7 +31,8 @@ For example:
 - Obstacles: Product, surrounding structures, and other objects.
 - Constraints: Joint limits and collision avoidance.
 
-<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/a31070db-916e-4cc8-addd-7686cc9ad0c9" />
+<img width="829" height="840.5" alt="image" src="https://github.com/user-attachments/assets/30ad5faa-fec6-4491-b1af-963a88b8362b" />
+
 
 The planner searches for a collision-free path that allows the robot to reach its destination.
 
