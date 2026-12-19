@@ -176,3 +176,64 @@ Keep the robot-control loop independent from heavy UI or visualization work. Use
 ## 13. Summary
 
 ROS 2 provides communication and application structure; MoveIt 2 provides robot modeling and motion-planning capabilities. Reliable integration requires correct frames, fresh state, validated trajectories, controller checks, and monitored execution.
+
+## 13. Hands-on Python lab: ROS 2 joint-state monitor
+
+This is a real ROS 2 Python subscriber. It observes joint states only; it does not command motion.
+
+Save as `joint_state_monitor.py` in a ROS 2 Python package.
+
+```python
+import math
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import JointState
+
+class JointStateMonitor(Node):
+    def __init__(self):
+        super().__init__("joint_state_monitor")
+        self.subscription = self.create_subscription(
+            JointState, "/joint_states", self.on_state, 10
+        )
+        self.count = 0
+
+    def on_state(self, msg):
+        self.count += 1
+        if len(msg.name) != len(msg.position):
+            self.get_logger().error("Joint name/position size mismatch")
+            return
+        if not all(math.isfinite(x) for x in msg.position):
+            self.get_logger().error("Non-finite joint position received")
+            return
+        values = dict(zip(msg.name, msg.position))
+        self.get_logger().info(f"State {self.count}: {values}")
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = JointStateMonitor()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+if __name__ == "__main__":
+    main()
+```
+
+**Run and inspect**
+- Source the ROS 2 installation and workspace.
+- Check the topic using `ros2 topic info /joint_states`.
+- Run the node from the package.
+- Compare joint names with the robot model and controller configuration.
+
+**Exercises**
+1. Add a timeout warning when no message arrives.
+2. Track minimum and maximum position for each joint.
+3. Reject duplicate joint names.
+4. Explain why this monitor should not block a robot-control loop.
+5. Build a separate MoveIt 2 planning exercise using the documentation for the exact installed ROS 2 and MoveIt release.
+
+The MoveIt API varies by release. Record the tested versions and keep planning, validation, and controller execution as separate stages.
