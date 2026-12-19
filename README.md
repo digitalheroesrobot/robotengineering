@@ -226,6 +226,7 @@ The capstone should be completed in simulation before any hardware commissioning
 Courses 2–3 and Courses 6–12 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
 - Open3D point-cloud processing, filtering, segmentation, registration, and 3D geometry inspection.
+- PyQt6/PySide6 HUD construction, layouts, styling, signals/slots, and timer-driven simulated telemetry.
 - Cartesian position interpolation and quaternion SLERP.
 - Quintic trajectory profiles and velocity/acceleration checks.
 - Basic AABB collision geometry and clearance tests.
