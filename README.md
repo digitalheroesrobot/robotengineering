@@ -206,7 +206,7 @@ The capstone should be completed in simulation before any hardware commissioning
 
 ## Python practice labs
 
-Courses 5–11 now include additional hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+Course 2 and Courses 5–11 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
 - Open3D point-cloud processing, filtering, segmentation, registration, and 3D geometry inspection.\n- Cartesian position interpolation and quaternion SLERP.
 - Quintic trajectory profiles and velocity/acceleration checks.
@@ -216,7 +216,7 @@ Courses 5–11 now include additional hands-on Python labs, student tasks, and i
 - Homogeneous-transform calculations for multiple robot bases.
 - An integrated painting-path validation scaffold with unit tests.
 
-Most mathematical exercises use Python and NumPy. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
+Most mathematical exercises use Python and NumPy. The Open3D lab additionally requires the `open3d` package. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
 
 Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 4's standalone RPY/quaternion script and tests are in `python_exercises/`.
 
