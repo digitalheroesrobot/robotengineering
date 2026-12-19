@@ -113,3 +113,19 @@ Describes the rotation angle of every robot joint.
 
 Example: J1 = 20°, J2 = -35°, J3 = 45°, etc.
 
+
+##### Joint-space movement
+
+The joints move along planned angular changes. The TCP may follow a curved path.
+
+##### Cartesian movement
+
+The TCP follows a specified geometric path, such as a straight line.
+
+- Initial approach: Joint-space planning is appropriate. The robot can choose a collision-free movement to reach the painting starting point.
+  
+- Actual painting: Cartesian path planning is preferable because the TCP must follow the exact painting trajectory along the product surface.
+  
+- Execution: Both approaches ultimately produce joint-space trajectories for the robot controller.
+
+Cartesian Space describes where the robot's tool should move. Joint Space describes how the robot's joints must move to achieve that movement.
