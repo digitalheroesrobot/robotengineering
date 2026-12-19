@@ -1,4 +1,4 @@
-# Course 8: Robot Calibration, TCP, and Tool Frames
+# Course 9: Robot Calibration, TCP, and Tool Frames
 
 ## Learning objectives
 
