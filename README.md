@@ -14,7 +14,7 @@ For example, suppose you want the robot's TCP to reach:
 - Yaw = 0°
 The IK solver calculates the required angles for all seven robot joints.
 
-<img width="1658" height="1681" alt="image" src="https://github.com/user-attachments/assets/64604d62-157e-49a6-bc86-37e6f577255f" />
+<img width="829" height="840.5" alt="image" src="https://github.com/user-attachments/assets/64604d62-157e-49a6-bc86-37e6f577255f" />
 
 Think of IK as answering this question:
 
@@ -30,3 +30,46 @@ For example:
 - Destination: Painting start position.
 - Obstacles: Product, surrounding structures, and other objects.
 - Constraints: Joint limits and collision avoidance.
+
+<img width="81" height="81" alt="image" src="https://github.com/user-attachments/assets/a31070db-916e-4cc8-addd-7686cc9ad0c9" />
+
+The planner searches for a collision-free path that allows the robot to reach its destination.
+
+Common motion-planning algorithms include:
+- RRT (Rapidly-exploring Random Tree)
+- RRT*
+- PRM (Probabilistic Roadmap)
+- OMPL (Open Motion Planning Library)
+Think of Motion Planning as answering this question:
+
+What is the safest and most suitable path for the robot to reach its destination?
+
+## The key difference:
+- IK determines whether the robot can reach a particular pose and calculates the required joint angles.
+- Motion Planning determines how the robot can move from its starting configuration to its target configuration.
+
+## Example 
+- STEP 1
+Load CSV Painting Trajectory
+
+Read the TCP positions and orientations from the CSV file.
+
+- STEP 2
+Inverse Kinematics (IK)
+
+Calculate the corresponding joint angles for every TCP waypoint.
+
+- STEP 3
+Motion Planning
+
+Find a feasible path while considering joint limits and collision avoidance.
+
+- STEP 4
+Trajectory Execution
+
+Send the calculated joint trajectory to the robot controller for execution.
+
+## Two different planning approaches.
+
+
+
