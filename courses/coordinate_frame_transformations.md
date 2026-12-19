@@ -470,7 +470,7 @@ The robot base origin is at (0.5, 0.2, 0.1) m in World. The robot base is rotate
 
 A CAD frame is located in World with a +90-degree rotation about Z and translation (1.0, 0.0, 0.0) m. A robot base has the same +90-degree rotation about Z and translation (0.5, 0.2, 0.1) m in World.
 
-Calculate the CAD-to-Robot transform, ^R T_C, and use it to transform the CAD point (0.1, 0.2, 0.3) m into Robot Base coordinates.
+Calculate the CAD-to-Robot transform, ${}^{R}T_C$, and use it to transform the CAD point (0.1, 0.2, 0.3) m into Robot Base coordinates.
 
 ### Test 5: Transform a complete pose
 
