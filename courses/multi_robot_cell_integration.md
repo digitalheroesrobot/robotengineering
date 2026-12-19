@@ -1,4 +1,4 @@
-# Course 9: Multi-Robot Cell Planning and Integration
+# Course 10: Multi-Robot Cell Planning and Integration
 
 ## Learning objectives
 
