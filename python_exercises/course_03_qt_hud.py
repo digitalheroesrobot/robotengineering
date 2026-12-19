@@ -390,7 +390,6 @@ class RobotHud(QMainWindow):
             self.mode_card.set_value("COMPLETE")
             self.start_button.setEnabled(True)
             self.pause_button.setEnabled(False)
-            self.pause_button.setEnabled(False)
             self.stop_button.setEnabled(False)
 
 
