@@ -826,3 +826,196 @@ $$
 $$
 
 These equations are the foundation of coordinate transformations in a multi-robot painting application.
+
+
+## 18. Orientation representations: RPY and quaternions
+
+A robot pose contains position and orientation. Position is commonly represented by \(x,y,z\) in meters. Orientation describes how the TCP coordinate axes are rotated and can be represented by a rotation matrix, Roll-Pitch-Yaw (RPY) angles, or a quaternion.
+
+RPY and quaternion values describe the same physical orientation in different mathematical forms.
+
+### 18.1 Roll, Pitch, and Yaw
+
+- **Roll (\(\phi\)):** rotation around the X axis.
+- **Pitch (\(\theta\)):** rotation around the Y axis.
+- **Yaw (\(\psi\)):** rotation around the Z axis.
+
+RPY is intuitive for people and convenient for entering or displaying robot poses. However, an RPY triple is incomplete unless its rotation convention is stated. Different rotation orders can produce different orientations from the same three numbers.
+
+### 18.2 Rotation convention used in this course
+
+Use a right-handed coordinate system and **fixed-axis XYZ (extrinsic XYZ), equivalent to intrinsic ZYX**:
+
+1. Apply roll \(\phi\) about the fixed X axis.
+2. Apply pitch \(\theta\) about the fixed Y axis.
+3. Apply yaw \(\psi\) about the fixed Z axis.
+
+The combined rotation matrix is:
+
+$$
+R = R_z(\psi)R_y(\theta)R_x(\phi)
+$$
+
+$$
+R_x(\phi)=
+\begin{bmatrix}
+1&0&0\\
+0&\cos\phi&-\sin\phi\\
+0&\sin\phi&\cos\phi
+\end{bmatrix}
+$$
+
+$$
+R_y(\theta)=
+\begin{bmatrix}
+\cos\theta&0&\sin\theta\\
+0&1&0\\
+-\sin\theta&0&\cos\theta
+\end{bmatrix}
+$$
+
+$$
+R_z(\psi)=
+\begin{bmatrix}
+\cos\psi&-\sin\psi&0\\
+\sin\psi&\cos\psi&0\\
+0&0&1
+\end{bmatrix}
+$$
+
+Rotation multiplication is not commutative: in general, \(R_zR_yR_x \ne R_xR_yR_z\). Do not assume an RPY convention from the labels alone. Check the robot API or library documentation.
+
+The Python functions in this lesson accept **radians**. Convert degrees using the Python functions **math.radians()** and **math.degrees()**.
+
+### 18.3 What is a quaternion?
+
+A unit quaternion represents orientation using four numbers:
+
+$$
+q=(x,y,z,w)
+$$
+
+Here, \(x,y,z\) are vector components and \(w\) is the scalar component. A valid unit quaternion satisfies:
+
+$$
+x^2+y^2+z^2+w^2=1
+$$
+
+A quaternion represents rotation, not position. A complete pose still needs a position vector.
+
+Quaternions avoid the Euler-angle gimbal-lock singularity in the representation and support smooth orientation interpolation using SLERP.
+
+**Component order matters:** this lesson and ROS messages use **(x, y, z, w)**. Some references and libraries use **(w, x, y, z)**. Always check the required order. Also, \(q\) and \(-q\) represent the same physical rotation, so equivalent results may have opposite signs.
+
+### 18.4 RPY to quaternion
+
+Define the half-angle terms:
+
+$$
+c_r=\cos(\phi/2),\ s_r=\sin(\phi/2)
+$$
+$$
+c_p=\cos(\theta/2),\ s_p=\sin(\theta/2)
+$$
+$$
+c_y=\cos(\psi/2),\ s_y=\sin(\psi/2)
+$$
+
+For the convention in Section 18.2, the quaternion in (x, y, z, w) order is:
+
+$$
+x=s_rc_pc_y-c_rs_ps_y
+$$
+$$
+y=c_rs_pc_y+s_rc_ps_y
+$$
+$$
+z=c_rc_ps_y-s_rs_pc_y
+$$
+$$
+w=c_rc_pc_y+s_rs_ps_y
+$$
+
+Normalize the result to protect against small floating-point errors.
+
+### 18.5 Quaternion to RPY
+
+For a normalized quaternion (x, y, z, w), recover RPY:
+
+$$
+\phi=\operatorname{atan2}(2(wx+yz),1-2(x^2+y^2))
+$$
+
+$$
+\theta=\arcsin(\operatorname{clamp}(2(wy-zx),-1,1))
+$$
+
+$$
+\psi=\operatorname{atan2}(2(wz+xy),1-2(y^2+z^2))
+$$
+
+The clamp protects the inverse-sine calculation from small floating-point errors.
+
+At pitch \(+90^\circ\) or \(-90^\circ\), Euler-angle extraction reaches a gimbal-lock singularity: roll and yaw are no longer independently identifiable. A conversion library may return one valid representative, so the recovered roll and yaw may differ from the original values even though the orientation is equivalent.
+
+### 18.6 Python practice
+
+The standalone example is **python_exercises/course_03_rpy_quaternion.py**. Run:
+
+~~~bash
+python python_exercises/course_03_rpy_quaternion.py
+~~~
+
+It demonstrates degree/radian conversion, RPY-to-quaternion conversion, quaternion normalization, and quaternion-to-RPY conversion. The example input is roll = 30°, pitch = -20°, yaw = 90°. The output quaternion is printed in (x, y, z, w) order.
+
+Run its unit tests from the repository root:
+
+~~~bash
+python -m unittest discover -s python_exercises -p 'test_course_03_rpy_quaternion.py' -v
+~~~
+
+### 18.7 Why convert before composing orientations?
+
+Suppose a product frame is rotated relative to World, and the TCP is rotated relative to the product. Compose the orientations:
+
+$$
+{}^{W}R_{TCP} = {}^{W}R_C\,{}^{C}R_{TCP}
+$$
+
+Do **not** add the two RPY triples. Instead, convert each orientation to a rotation matrix or quaternion, compose using the correct multiplication order, and convert to the representation required by the next component. Verify quaternion multiplication conventions against the corresponding matrix product.
+
+### 18.8 RPY versus quaternion
+
+| Task | Useful representation | Reason |
+|---|---|---|
+| Human-readable pose entry | RPY | Three intuitive angles |
+| Displaying a robot pose | RPY or quaternion | Depends on the interface |
+| ROS orientation messages | Quaternion (x,y,z,w) | Standard ROS message representation |
+| Composing rotations | Rotation matrix or quaternion | Correct 3D rotation composition |
+| Smooth orientation interpolation | Quaternion SLERP | Avoids Euler interpolation artifacts |
+| Motion near pitch ±90° | Quaternion or matrix | Avoids RPY singularity in the representation |
+
+RPY is useful for understanding and communicating orientation. Quaternions are generally preferable for computation, interpolation, and exchanging orientations between robotics components.
+
+### 18.9 Student exercises
+
+1. Convert RPY = (0°, 0°, 90°) to a quaternion. Explain why its Z and W components are nonzero.
+2. Convert (30°, -20°, 90°) to a quaternion and back. Confirm the recovered orientation.
+3. Normalize quaternion (0.2, 0.3, 0.1, 0.9). Explain why normalization matters.
+4. Explain why (x,y,z,w) and (w,x,y,z) must not be confused.
+5. Explain why adding two RPY triples is not a valid general method for composing orientations.
+6. Set pitch to 90°. Observe the Euler-angle singularity and explain why roll and yaw are not independently recoverable.
+7. Repeat the conversion with a robotics library. Verify its axis sequence, angle units, and quaternion order.
+
+### 18.10 Validation rules for robotics software
+
+Before using an orientation in IK or motion planning:
+
+- Confirm the coordinate frame in which the orientation is expressed.
+- Confirm the RPY axis sequence and intrinsic/extrinsic convention.
+- Confirm whether angles are degrees or radians.
+- Confirm quaternion component order.
+- Check that quaternion components are finite and that its norm is valid.
+- Remember that a valid orientation does not prove that the TCP pose is reachable or collision-free.
+
+For the OpenArmX painting workflow, preserve the existing frame-transform sequence. RPY-to-quaternion conversion changes the orientation representation, not the coordinate frame.
