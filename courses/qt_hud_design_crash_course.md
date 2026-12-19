@@ -305,6 +305,7 @@ PySide6 loader example:
 ```python
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile, QIODevice
+from PySide6.QtWidgets import QPushButton
 
 ui_file = QFile("robot_hud.ui")
 if not ui_file.open(QIODevice.OpenModeFlag.ReadOnly):
