@@ -373,7 +373,7 @@ Run the cross-binding dashboard:
 python python_exercises/course_03_qt_hud.py
 ```
 
-The app demonstrates:
+Run the helper tests:
 
 ```bash
 python -m unittest discover -s python_exercises -p 'test_course_03_qt_hud.py' -v
@@ -381,6 +381,7 @@ python -m unittest discover -s python_exercises -p 'test_course_03_qt_hud.py' -v
 
 The helper-function tests do not require a Qt installation. The GUI itself requires one of the two Qt bindings.
 
+The app demonstrates:
 - A dark operator HUD with a sidebar and top status area.
 - Reusable metric cards.
 - Robot connection and process-state labels.
