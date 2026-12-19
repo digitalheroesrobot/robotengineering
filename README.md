@@ -141,3 +141,65 @@ This course includes homogeneous transformation matrices, rotation and translati
 **Key application:** Convert a CAD-generated painting trajectory into the coordinate frame of the selected robot before running IK and motion planning.
 
 [Start the Coordinate-Frame Transformations Course](courses/coordinate_frame_transformations.md)
+
+---
+
+# Complete Robot Engineering Curriculum
+
+This curriculum progresses from fundamental robot kinematics to a validated, integrated robotic painting system. Each course builds on the concepts introduced earlier.
+
+## Learning path
+
+| Course | Subject | Main outcome |
+|---|---|---|
+| 1 | [Inverse Kinematics (IK)](#1-ik-inverse-kinematics) | Calculate joint configurations for desired TCP poses. |
+| 2 | [Motion Planning](#2-motion-planning) | Plan feasible robot movement between configurations. |
+| 3 | [Coordinate-Frame Transformations](courses/coordinate_frame_transformations.md) | Convert positions and complete poses between World, Robot Base, and Product frames. |
+| 4 | [Cartesian Path Planning](courses/cartesian_path_planning.md) | Generate and validate the TCP path for painting. |
+| 5 | [Trajectory Generation and Optimization](courses/trajectory_generation_optimization.md) | Convert a geometric path into a smooth, time-parameterized trajectory. |
+| 6 | [Collision Detection and Avoidance](courses/collision_detection_avoidance.md) | Validate robot motion against itself and the work cell. |
+| 7 | [Robot Calibration, TCP, and Tool Frames](courses/robot_calibration_tcp_tool_frames.md) | Define and validate the physical tool and work-cell frames. |
+| 8 | [ROS 2 and MoveIt 2 Integration](courses/ros2_moveit2_integration.md) | Build a complete planning and execution software workflow. |
+| 9 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
+| 10 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
+
+## How the courses connect
+
+The complete engineering pipeline is:
+
+1. Define the robot, tool, product, and coordinate frames.
+2. Convert the desired product path into the selected robot's planning frame.
+3. Generate Cartesian TCP poses along the required painting geometry.
+4. Solve IK as a continuous sequence and check reachability.
+5. Plan the approach and retreat movements.
+6. Validate the complete path against joint limits, singularities, and collision constraints.
+7. Generate a time-parameterized trajectory that respects robot and process limits.
+8. Execute through ROS 2 and the configured robot controller.
+9. Monitor execution and handle failures.
+10. For multi-robot systems, coordinate shared frames, collision checking, scheduling, and moving products.
+
+## Important engineering distinctions
+
+- **IK** calculates joint configurations for target poses.
+- **Motion planning** finds feasible movement through configuration space.
+- **Coordinate transformations** express the same physical pose in a different reference frame.
+- **Cartesian path planning** defines the desired TCP geometry.
+- **Trajectory generation** assigns timing, velocity, and acceleration to a path.
+- **Collision checking** evaluates whether robot geometry intersects prohibited objects.
+- **Execution** sends an accepted trajectory to a controller and monitors the result.
+
+A successful IK result is not proof of a continuous, collision-free trajectory. A successful planning result is not proof that the physical robot completed the motion. Every stage needs its own validation.
+
+## Recommended teaching method
+
+Use the same OpenArmX robotic painting example throughout the curriculum. Students should work with real robot coordinate frames, TCP poses, painting-path data, collision objects, and trajectory validation rather than treating each topic as an unrelated theory exercise.
+
+For each course:
+- Study the core concepts and equations.
+- Work through the numerical examples.
+- Complete the exercises and verify the answers.
+- Apply the method to the painting workflow.
+- Record assumptions, validation results, and failure cases.
+
+The capstone should be completed in simulation before any hardware commissioning. Hardware work must follow the robot manufacturer's requirements and the site's approved safety procedures.
+
