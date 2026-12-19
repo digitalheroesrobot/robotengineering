@@ -186,3 +186,47 @@ Do not increase speed by simply multiplying timestamps without rechecking accele
 ## 12. Summary
 
 A path becomes executable only after it is assigned timing and checked against robot and process constraints. Optimize smoothness and duration without sacrificing safety, tracking accuracy, or painting quality.
+
+## 13. Hands-on Python lab: quintic time scaling and limit checks
+
+A quintic scalar profile can start and finish with zero velocity and acceleration.
+
+```python
+import numpy as np
+
+def quintic(start, finish, duration, samples=201):
+    if duration <= 0 or samples < 2:
+        raise ValueError("Invalid duration or sample count")
+    t = np.linspace(0.0, duration, samples)
+    u = t / duration
+    b = 10*u**3 - 15*u**4 + 6*u**5
+    db = 30*u**2 - 60*u**3 + 30*u**4
+    ddb = 60*u - 180*u**2 + 120*u**3
+    delta = finish - start
+    return t, start + delta*b, delta*db/duration, delta*ddb/duration**2
+
+def report_limits(qd, qdd, vmax, amax):
+    peak_v = float(np.max(np.abs(qd)))
+    peak_a = float(np.max(np.abs(qdd)))
+    return {
+        "peak_velocity": peak_v,
+        "peak_acceleration": peak_a,
+        "velocity_pass": peak_v <= vmax,
+        "acceleration_pass": peak_a <= amax,
+    }
+
+if __name__ == "__main__":
+    t, q, qd, qdd = quintic(0.0, 1.2, 2.0)
+    print(report_limits(qd, qdd, vmax=1.0, amax=2.0))
+    print("Endpoint velocity:", qd[0], qd[-1])
+    print("Endpoint acceleration:", qdd[0], qdd[-1])
+```
+
+**Exercises**
+1. Increase duration to 3 seconds. Compare peak velocity and acceleration.
+2. Reduce duration until one configured limit fails.
+3. Extend the calculation to a vector of joint start and end positions.
+4. Check every joint independently and report the joint name that violates a limit.
+5. Explain why this scalar profile is not a complete robot time-parameterization algorithm.
+
+This exercise does not model torque, jerk limits, path curvature constraints, or controller-specific interpolation. Use actual robot limits from its validated configuration; never guess hardware limits.
