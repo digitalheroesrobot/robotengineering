@@ -56,7 +56,11 @@ The superscript is the destination frame; the subscript is the source frame.
 A position expressed in CAD coordinates is:
 
 $$
-{}^{C}p = \begin{bmatrix}x_C\\y_C\\z_C\end{bmatrix}
+{}^{C}p = \begin{bmatrix}
+x_C \\
+y_C \\
+z_C
+\end{bmatrix}
 $$
 
 To express the same point in World coordinates:
@@ -78,25 +82,49 @@ $$
 \end{bmatrix},
 \quad
 {}^{W}t_C =
-\begin{bmatrix}1\\0\\0\end{bmatrix}
+\begin{bmatrix}
+1 \\
+0 \\
+0
+\end{bmatrix}
 $$
 
 A CAD point is:
 
 $$
-{}^{C}p = \begin{bmatrix}0.1\\0.2\\0.3\end{bmatrix}
+{}^{C}p = \begin{bmatrix}
+0.1 \\
+0.2 \\
+0.3
+\end{bmatrix}
 $$
 
 Rotate, then translate:
 
 $$
 {}^{W}p =
-\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}
-\begin{bmatrix}0.1\\0.2\\0.3\end{bmatrix}
+\begin{bmatrix}
+0 & -1 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+0.1 \\
+0.2 \\
+0.3
+\end{bmatrix}
 +
-\begin{bmatrix}1\\0\\0\end{bmatrix}
+\begin{bmatrix}
+1 \\
+0 \\
+0
+\end{bmatrix}
 =
-\begin{bmatrix}0.8\\0.1\\0.3\end{bmatrix}
+\begin{bmatrix}
+0.8 \\
+0.1 \\
+0.3
+\end{bmatrix}
 $$
 
 Therefore, the point is (0.8, 0.1, 0.3) m in World coordinates.
@@ -116,7 +144,12 @@ $$
 Represent a point using homogeneous coordinates:
 
 $$
-{}^{B}\tilde p = \begin{bmatrix}x_B\\y_B\\z_B\\1\end{bmatrix}
+{}^{B}\tilde p = \begin{bmatrix}
+x_B \\
+y_B \\
+z_B \\
+1
+\end{bmatrix}
 $$
 
 Then:
@@ -161,9 +194,17 @@ The robot base is at (0.5, 0.2, 0.1) m in World and is rotated 90 degrees around
 
 $$
 {}^{W}R_R =
-\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix},
+\begin{bmatrix}
+0 & -1 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & 1
+\end{bmatrix},
 \quad
-{}^{W}t_R = \begin{bmatrix}0.5\\0.2\\0.1\end{bmatrix}
+{}^{W}t_R = \begin{bmatrix}
+0.5 \\
+0.2 \\
+0.1
+\end{bmatrix}
 $$
 
 The inverse position transformation is:
@@ -173,15 +214,31 @@ $$
 $$
 
 $$
-{}^{W}p-{}^{W}t_R = \begin{bmatrix}0.3\\-0.1\\0.2\end{bmatrix}
+{}^{W}p-{}^{W}t_R = \begin{bmatrix}
+0.3 \\
+-0.1 \\
+0.2
+\end{bmatrix}
 $$
 
 $$
 {}^{R}p =
-\begin{bmatrix}0&1&0\\-1&0&0\\0&0&1\end{bmatrix}
-\begin{bmatrix}0.3\\-0.1\\0.2\end{bmatrix}
+\begin{bmatrix}
+0 & 1 & 0 \\
+-1 & 0 & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+0.3 \\
+-0.1 \\
+0.2
+\end{bmatrix}
 =
-\begin{bmatrix}-0.1\\-0.3\\0.2\end{bmatrix}
+\begin{bmatrix}
+-0.1 \\
+-0.3 \\
+0.2
+\end{bmatrix}
 $$
 
 The point in Robot Base coordinates is (-0.1, -0.3, 0.2) m.
@@ -194,7 +251,10 @@ A homogeneous transform represents both:
 
 $$
 {}^{A}T_B =
-\begin{bmatrix}{}^{A}R_B&{}^{A}t_B\\0&1\end{bmatrix}
+\begin{bmatrix}
+{}^{A}R_B & {}^{A}t_B \\
+0 & 1
+\end{bmatrix}
 $$
 
 If a TCP pose is defined relative to CAD, its pose in Robot Base coordinates is:
@@ -222,13 +282,19 @@ $$
 For:
 
 $$
-{}^{A}T_B = \begin{bmatrix}R&t\\0&1\end{bmatrix}
+{}^{A}T_B = \begin{bmatrix}
+R & t \\
+0 & 1
+\end{bmatrix}
 $$
 
 the inverse is:
 
 $$
-{}^{B}T_A = \begin{bmatrix}R^T&-R^Tt\\0&1\end{bmatrix}
+{}^{B}T_A = \begin{bmatrix}
+R^T & -R^T t \\
+0 & 1
+\end{bmatrix}
 $$
 
 This uses $R^{-1}=R^T$, which holds for a valid rotation matrix.
