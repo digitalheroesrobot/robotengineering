@@ -286,3 +286,64 @@ Most mathematical exercises use Python and NumPy. The Open3D lab additionally re
 
 Students should run the scripts, modify parameters, complete the exercises, and add tests. See the Python lab sections in each course document. Course 5's standalone RPY/quaternion script and tests are in `python_exercises/`.
 
+
+
+# AI and Robotics Engineering — Courses 23–47
+
+This advanced track adds AI to validated classical robotics. AI outputs remain proposals; coordinate transforms, kinematics, motion planning, collision checks, controller limits, and independent safety functions remain authoritative.
+
+## Course index
+
+| Course | Title | Course material |
+|---:|---|---|
+| 23 | Python for AI Engineering | [Open course](courses/ai_robotics_courses_23_47.md#course-23--python-for-ai-engineering) |
+| 24 | Machine Learning Fundamentals for Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-24--machine-learning-fundamentals-for-robotics) |
+| 25 | Deep Learning with PyTorch | [Open course](courses/ai_robotics_courses_23_47.md#course-25--deep-learning-with-pytorch) |
+| 26 | Reinforcement Learning for Robot Control | [Open course](courses/ai_robotics_courses_23_47.md#course-26--reinforcement-learning-for-robot-control) |
+| 27 | Imitation Learning and Learning from Demonstration | [Open course](courses/ai_robotics_courses_23_47.md#course-27--imitation-learning-and-learning-from-demonstration) |
+| 28 | Computer Vision with OpenCV | [Open course](courses/ai_robotics_courses_23_47.md#course-28--computer-vision-with-opencv) |
+| 29 | Deep Learning for Object Detection and Segmentation | [Open course](courses/ai_robotics_courses_23_47.md#course-29--deep-learning-for-object-detection-and-segmentation) |
+| 30 | 3D Computer Vision and RGB-D Geometry | [Open course](courses/ai_robotics_courses_23_47.md#course-30--3d-computer-vision-and-rgb-d-geometry) |
+| 31 | 6D Object Pose Estimation and Registration | [Open course](courses/ai_robotics_courses_23_47.md#course-31--6d-object-pose-estimation-and-registration) |
+| 32 | Visual Servoing for Robot Manipulation | [Open course](courses/ai_robotics_courses_23_47.md#course-32--visual-servoing-for-robot-manipulation) |
+| 33 | Large Language Models for Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-33--large-language-models-for-robotics) |
+| 34 | Vision-Language Models for Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-34--vision-language-models-for-robotics) |
+| 35 | Vision-Language-Action Models | [Open course](courses/ai_robotics_courses_23_47.md#course-35--vision-language-action-models) |
+| 36 | AI-Based Task Planning and Hierarchical Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-36--ai-based-task-planning-and-hierarchical-robotics) |
+| 37 | Multimodal Robotics and Sensor Synchronization | [Open course](courses/ai_robotics_courses_23_47.md#course-37--multimodal-robotics-and-sensor-synchronization) |
+| 38 | SLAM and Autonomous Navigation | [Open course](courses/ai_robotics_courses_23_47.md#course-38--slam-and-autonomous-navigation) |
+| 39 | Sensor Fusion and State Estimation | [Open course](courses/ai_robotics_courses_23_47.md#course-39--sensor-fusion-and-state-estimation) |
+| 40 | AI-Based Motion Planning and Trajectory Optimization | [Open course](courses/ai_robotics_courses_23_47.md#course-40--ai-based-motion-planning-and-trajectory-optimization) |
+| 41 | Multi-Robot Systems and Task Allocation | [Open course](courses/ai_robotics_courses_23_47.md#course-41--multi-robot-systems-and-task-allocation) |
+| 42 | Digital Twins and Virtual Commissioning | [Open course](courses/ai_robotics_courses_23_47.md#course-42--digital-twins-and-virtual-commissioning) |
+| 43 | ROS 2 for AI Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-43--ros-2-for-ai-robotics) |
+| 44 | GPU Computing and Inference Optimization for Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-44--gpu-computing-and-inference-optimization-for-robotics) |
+| 45 | Edge AI Deployment for Robotics | [Open course](courses/ai_robotics_courses_23_47.md#course-45--edge-ai-deployment-for-robotics) |
+| 46 | Sim-to-Real Transfer and Domain Randomization | [Open course](courses/ai_robotics_courses_23_47.md#course-46--sim-to-real-transfer-and-domain-randomization) |
+| 47 | Robot Safety, Assurance, and AI Reliability | [Open course](courses/ai_robotics_courses_23_47.md#course-47--robot-safety-assurance-and-ai-reliability) |
+
+All 25 full course outlines, learning outcomes, concepts, labs, assessment guidance, and reliability boundaries are in [AI and Robotics Engineering — Courses 23–47](courses/ai_robotics_courses_23_47.md).
+
+## Five integrated AI robotics projects
+
+1. [AI Pick-and-Place Robot](projects/ai_robotics_integrated_projects.md#project-1--ai-pick-and-place-robot) — ai_pick_and_place_robot.
+2. [AI Industrial Painting Robot](projects/ai_robotics_integrated_projects.md#project-2--ai-industrial-painting-robot) — ai_industrial_painting_robot.
+3. [Learning-Based Robot Control](projects/ai_robotics_integrated_projects.md#project-3--learning-based-robot-control) — learning_based_robot_control.
+4. [Natural-Language Robot Assistant](projects/ai_robotics_integrated_projects.md#project-4--natural-language-robot-assistant) — natural_language_robot_assistant.
+5. [Autonomous Smart Factory](projects/ai_robotics_integrated_projects.md#project-5--autonomous-smart-factory) — autonomous_smart_factory.
+
+See [the integrated project specifications](projects/ai_robotics_integrated_projects.md) for pipelines, technology stacks, evaluation metrics, milestones, and safety boundaries.
+
+## Python reference labs
+
+Reference answers for Courses 23–47: `python_exercises/ai_robotics_courses_23_47.py`.
+
+Automated tests: `python_exercises/test_ai_robotics_courses_23_47.py`.
+
+```bash
+python -m pip install numpy
+python python_exercises/ai_robotics_courses_23_47.py
+python -m unittest discover -s python_exercises -p "test_ai_robotics_courses_23_47.py" -v
+```
+
+Optional advanced dependencies include PyTorch, OpenCV, Open3D, ROS 2, MoveIt 2, Nav2, ONNX Runtime, TensorRT, Gymnasium, and a simulator. They are not required for the lightweight reference tests.
