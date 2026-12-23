@@ -47,8 +47,8 @@ class TestRedundancy(unittest.TestCase):
         q = np.array([0.9, -0.9])
         lo, hi = np.array([-1., -1.]), np.array([1., 1.])
         grad = joint_limit_avoidance_gradient(q, lo, hi, margin=0.01)
-        self.assertGreater(grad[0], 0)
-        self.assertLess(grad[1], 0)
+        self.assertLess(grad[0], 0)
+        self.assertGreater(grad[1], 0)
 
     def test_joint_limit_gradient_rejects_margin_violation(self):
         with self.assertRaises(ValueError):

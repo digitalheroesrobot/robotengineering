@@ -132,7 +132,7 @@ def joint_limit_avoidance_gradient(q, lower, upper, margin=0.05, max_abs=20.0):
     left, right = q-lo, hi-q
     if np.any(left <= margin) or np.any(right <= margin):
         raise ValueError("Configuration is at or inside the joint-limit safety margin")
-    grad = -2.0/left**3 + 2.0/right**3
+    grad = 2.0/left**3 - 2.0/right**3
     return np.clip(grad, -max_abs, max_abs)
 
 
