@@ -1,6 +1,8 @@
 # robotengineering
 This is basic course of a robot engineering.
 
+**Recommended starting point:** Begin with [Course 0 — Robot Modeling, URDF, Xacro, SRDF, and Simulation](courses/robot_modeling_urdf_xacro_srdf_simulation.md). Build and validate the robot description before studying IK, motion planning, or dynamics.
+
 
 ## 1. IK (Inverse Kinematics)
 Inverse Kinematics (IK) calculates the joint angles required to move a robot's TCP (Tool Center Point) to a desired position and orientation.
@@ -245,7 +247,7 @@ The capstone should be completed in simulation before any hardware commissioning
 
 ## Python practice labs
 
-Courses 0, 2–3, 5–12, and 14–16 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+Courses 0, 2–3, 5–16 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
 - URDF/SRDF XML validation, robot-link/joint consistency, and description checks.
 - URDF/SRDF XML validation, robot-link/joint consistency, and robot-description checks.
