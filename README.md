@@ -203,6 +203,7 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 0 | [Robot Modeling, URDF, Xacro, SRDF, and Simulation](courses/robot_modeling_urdf_xacro_srdf_simulation.md) | Build a robot description from CAD, validate links/joints/inertias, configure Xacro and SRDF, and visualize/simulate it with ROS 2, RViz, Gazebo, and MoveIt 2. |
 | 15 | [Advanced Robot Motion Planning and Control for Redundant Manipulators](courses/advanced_robot_motion_control.md) | Implement 7-DOF screw-theory kinematics, null-space optimization, singularity and joint-limit avoidance, sampling-based planning, impedance concepts, and real-time architecture. |
 | 16 | [Robot Dynamics and Advanced Torque Control](courses/robot_dynamics_advanced_torque_control.md) | Derive and implement Lagrangian and Newton–Euler dynamics, mass matrices, gravity compensation, computed torque, operational-space dynamics, MPC, and parameter identification. |
+| 17 | [Practise — AT2 Painting Trajectory Timing, Dynamics, and Certification](courses/practise_at2_painting_trajectory_certification.md) | Connect the AT2 implementation to path parameterization, controller interpolation, joint limits, Jacobian-based TCP/surface speed, adaptive timing, geometry validation, collision checks, recovery, and diagnostics. |
 
 ## How the courses connect
 
