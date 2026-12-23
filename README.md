@@ -200,11 +200,13 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 14 | [Advanced Robotics Engineering: Mathematics to Working Algorithms](courses/advanced_robotics_engineering.md) | Derive and implement Jacobians, iterative IK, trajectory profiles, RRT, registration, estimation, and robust PID in Python. |
 | 0 | [Robot Modeling, URDF, Xacro, SRDF, and Simulation](courses/robot_modeling_urdf_xacro_srdf_simulation.md) | Build a robot description from CAD, validate links/joints/inertias, configure Xacro and SRDF, and visualize/simulate it with ROS 2, RViz, Gazebo, and MoveIt 2. |
 | 15 | [Advanced Robot Motion Planning and Control for Redundant Manipulators](courses/advanced_robot_motion_control.md) | Implement 7-DOF screw-theory kinematics, null-space optimization, singularity and joint-limit avoidance, sampling-based planning, impedance concepts, and real-time architecture. |
+| 16 | [Robot Dynamics and Advanced Torque Control](courses/robot_dynamics_advanced_torque_control.md) | Derive and implement Lagrangian and Newton–Euler dynamics, mass matrices, gravity compensation, computed torque, operational-space dynamics, MPC, and parameter identification. |
 
 ## How the courses connect
 
 The complete engineering pipeline is:
 
+0. Build and validate the robot description from CAD using URDF/Xacro, define MoveIt semantics in SRDF, and verify the model in RViz and simulation.
 1. Define the robot, tool, product, and coordinate frames.
 2. Convert the desired product path into the selected robot's planning frame.
 3. Generate Cartesian TCP poses along the required painting geometry.
@@ -243,8 +245,9 @@ The capstone should be completed in simulation before any hardware commissioning
 
 ## Python practice labs
 
-Courses 2–3 and Courses 5–12 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+Courses 0, 2–3, 5–12, and 14–16 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
+- URDF/SRDF XML validation, robot-link/joint consistency, and description checks.
 - Open3D point-cloud processing, filtering, segmentation, registration, and 3D geometry inspection.
 - PyQt6/PySide6 HUD construction, layouts, styling, signals/slots, and timer-driven simulated telemetry.
 - RPY/quaternion conversion, composition, and orientation validation.
@@ -255,6 +258,7 @@ Courses 2–3 and Courses 5–12 include hands-on Python labs, student tasks, an
 - A ROS 2 joint-state subscriber using `rclpy`.
 - Homogeneous-transform calculations for multiple robot bases.
 - An integrated painting-path validation scaffold with unit tests.
+- Planar 2R inverse/forward dynamics, Newton–Euler cross-checks, computed-torque simulation, operational-space inertia, MPC, and dynamic parameter identification.
 
 Most mathematical exercises use Python and NumPy. The Open3D lab additionally requires the `open3d` package. The HUD lab requires either `PySide6` or `PyQt6`. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
 
