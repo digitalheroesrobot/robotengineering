@@ -6,8 +6,8 @@ from course_08_redundant_motion_control import (
     CartesianImpedance1D, adjoint, damped_pseudoinverse, finite_difference_position_jacobian,
     fk_space, joint_limit_avoidance_gradient, make_seven_dof_teaching_arm,
     nullspace_projector, position_jacobian, redundant_position_ik,
-    revolute_screw, singularity_margin_gradient, smallest_singular_value,
-    space_jacobian, twist_exp,
+    revolute_screw, rrt_connect, rrt_star, singularity_margin_gradient,
+    smallest_singular_value, space_jacobian, twist_exp,
 )
 
 
