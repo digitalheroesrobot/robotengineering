@@ -208,6 +208,18 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 19 | [Practise — ATX Axial Pose Feasibility Across Conveyor Positions](courses/practise_atx_axial_pose_feasibility.md) | Study product-to-robot transforms, axial IK, conservative reach-envelope screening, World-X station ranking, CAD identity checks, collision validation, sampled feasibility intervals, and unresolved-result semantics. |
 | 20 | [Practise — High-Performance IK, FK, and Cartesian Solving](courses/high_performance_ik_fk_cartesian_solving.md) | Study analytic Jacobians, damped least squares, warm starts, branch tracking, batched FK, optional CUDA proposals, parallel IK, sparse optimizer Jacobians, Cartesian continuity, and independent validation. |
 | 21 | [Practise — GPU Acceleration and CUDA Performance Engineering for Robotics](courses/gpu_acceleration_and_cuda_performance_engineering.md) | Study GPU/CPU workload partitioning, CUDA memory transfers, batched FK/Jacobians/DLS, optional backend and CPU fallback, crossover thresholds, numerical precision, profiling, and end-to-end benchmarking. |
+| 22 | [Practise — 50 Integrated Robotics Engineering Exercises with Python Answers](courses/practical_50_robotics_exercises.md) | Complete 50 executable tasks covering frames, quaternions, FK/IK, Jacobians, trajectories, collision geometry, calibration, dynamics, control, point clouds, conveyor painting validation, and performance. |
+
+## 50 integrated practical exercises
+
+The new [50-exercise practice course](courses/practical_50_robotics_exercises.md) consolidates the mathematics and engineering from Courses 0–21 into 50 problems. Each problem has a runnable NumPy reference answer and a matching unit test.
+
+**Answer code:** `python_exercises/practical_50_robotics.py`
+
+**50 automated tests:**
+```bash
+python -m unittest discover -s python_exercises -p "test_practical_50_robotics.py" -v
+```
 
 ## How the courses connect
 
@@ -252,7 +264,7 @@ The capstone should be completed in simulation before any hardware commissioning
 
 ## Python practice labs
 
-Courses 0, 2–3, 5–16 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
+Courses 0, 2–3, 5–16, and 22 include hands-on Python labs, student tasks, and implementation exercises. The examples cover:
 
 - URDF/SRDF XML validation, robot-link/joint consistency, and description checks.
 - URDF/SRDF XML validation, robot-link/joint consistency, and robot-description checks.
@@ -267,6 +279,7 @@ Courses 0, 2–3, 5–16 include hands-on Python labs, student tasks, and implem
 - Homogeneous-transform calculations for multiple robot bases.
 - An integrated painting-path validation scaffold with unit tests.
 - Planar 2R inverse/forward dynamics, Newton–Euler cross-checks, computed-torque simulation, operational-space inertia, MPC, and dynamic parameter identification.
+- Fifty integrated, independently tested practical answers spanning transforms, kinematics, trajectory timing, collision geometry, calibration, dynamics/control, point-cloud fundamentals, conveyor-painting checks, controller interpolation, and performance.
 - Planar 2R inverse/forward dynamics, Newton–Euler cross-checks, computed-torque simulation, operational-space inertia, MPC, and dynamic parameter identification.
 
 Most mathematical exercises use Python and NumPy. The Open3D lab additionally requires the `open3d` package. The HUD lab requires either `PySide6` or `PyQt6`. The ROS 2 exercise requires a sourced ROS 2 environment. Educational geometry examples are explicitly identified as simplified exercises, not replacements for production motion-planning, collision-checking, calibration, or safety systems.
