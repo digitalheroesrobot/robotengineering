@@ -198,6 +198,7 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 12 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
 | 13 | [Complete Robotics Engineering Crash Course](courses/robotics_engineering_crash_course.md) | Connect core robotics disciplines through Python labs, examinations, and an integrated engineering assignment. |
 | 14 | [Advanced Robotics Engineering: Mathematics to Working Algorithms](courses/advanced_robotics_engineering.md) | Derive and implement Jacobians, iterative IK, trajectory profiles, RRT, registration, estimation, and robust PID in Python. |
+| 0 | [Robot Modeling, URDF, Xacro, SRDF, and Simulation](courses/robot_modeling_urdf_xacro_srdf_simulation.md) | Build a robot description from CAD, validate links/joints/inertias, configure Xacro and SRDF, and visualize/simulate it with ROS 2, RViz, Gazebo, and MoveIt 2. |
 | 15 | [Advanced Robot Motion Planning and Control for Redundant Manipulators](courses/advanced_robot_motion_control.md) | Implement 7-DOF screw-theory kinematics, null-space optimization, singularity and joint-limit avoidance, sampling-based planning, impedance concepts, and real-time architecture. |
 
 ## How the courses connect
