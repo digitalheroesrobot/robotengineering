@@ -30,17 +30,17 @@ Robotics relies on vectors, matrices, calculus, geometry, and numerical methods.
 
 A proper rotation matrix satisfies:
 
-$$R^T R=I, \\qquad \\det(R)=+1$$
+$$R^T R=I, \qquad \det(R)=+1$$
 
 For rotation about Z:
 
 $$
-R_z(\\theta)=
-\\begin{bmatrix}
-\\cos\\theta&-\\sin\\theta&0\\\\
-\\sin\\theta&\\cos\\theta&0\\\\
+R_z(\theta)=
+\begin{bmatrix}
+\cos\theta&-\sin\theta&0\\
+\sin\theta&\cos\theta&0\\
 0&0&1
-\\end{bmatrix}
+\end{bmatrix}
 $$
 
 Use radians unless an API explicitly specifies degrees. Validate dimensions, finite values, units, orthogonality, and determinant. A mathematically plausible answer can still be physically wrong if its frame or unit is wrong.
@@ -53,25 +53,25 @@ Robots use World, robot-base, link, flange, TCP, camera, fixture, and product/CA
 
 We use $ {}^{A}T_B $ to mean the transform converting coordinates in frame B into frame A:
 
-$$ {}^{A}\\tilde p={}^A T_B\\,{}^B\\tilde p $$
+$$ {}^{A}\tilde p={}^A T_B\,{}^B\tilde p $$
 
 A homogeneous transform is:
 
 $$
 {}^{A}T_B=
-\\begin{bmatrix}
-{}^{A}R_B&{}^{A}t_B\\\\
+\begin{bmatrix}
+{}^{A}R_B&{}^{A}t_B\\
 0&1
-\\end{bmatrix}
+\end{bmatrix}
 $$
 
 Composition follows frame cancellation:
 
-$$ {}^{A}T_C={}^A T_B\\,{}^B T_C $$
+$$ {}^{A}T_C={}^A T_B\,{}^B T_C $$
 
 For a CAD target:
 
-$$ {}^{R}T_{TCP}=({}^{W}T_R)^{-1}\\,{}^{W}T_C\\,{}^{C}T_{TCP} $$
+$$ {}^{R}T_{TCP}=({}^{W}T_R)^{-1}\,{}^{W}T_C\,{}^{C}T_{TCP} $$
 
 Never add Euler angles as if they were position coordinates. Compose rotations using matrices or quaternions and state the Euler convention. See the detailed Coordinate-Frame and RPY/Quaternion courses for full derivations.
 
@@ -83,29 +83,29 @@ Kinematics describes motion without modeling the forces that cause it.
 
 For a planar two-link arm:
 
-$$x=L_1\\cos q_1+L_2\\cos(q_1+q_2)$$
-$$y=L_1\\sin q_1+L_2\\sin(q_1+q_2)$$
+$$x=L_1\cos q_1+L_2\cos(q_1+q_2)$$
+$$y=L_1\sin q_1+L_2\sin(q_1+q_2)$$
 
 Forward kinematics maps joint coordinates to end-effector pose. Inverse kinematics solves for joint coordinates that achieve a target pose. A target may have zero, one, or multiple solutions; every solution needs joint-limit, collision, singularity, and continuity checks.
 
 For the planar arm:
 
-$$\\cos q_2=\\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2}$$
+$$\cos q_2=\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2}$$
 
 The two signs of sin(q2) generally produce elbow-up and elbow-down solutions.
 
 The Jacobian relates joint velocity to end-effector velocity:
 
-$$\\dot{x}=J(q)\\dot{q}$$
+$$\dot{x}=J(q)\dot{q}$$
 
 For a planar two-link arm:
 
 $$
 J(q)=
-\\begin{bmatrix}
--L_1\\sin q_1-L_2\\sin(q_1+q_2)&-L_2\\sin(q_1+q_2)\\\\
-L_1\\cos q_1+L_2\\cos(q_1+q_2)&L_2\\cos(q_1+q_2)
-\\end{bmatrix}
+\begin{bmatrix}
+-L_1\sin q_1-L_2\sin(q_1+q_2)&-L_2\sin(q_1+q_2)\\
+L_1\cos q_1+L_2\cos(q_1+q_2)&L_2\cos(q_1+q_2)
+\end{bmatrix}
 $$
 
 A singularity occurs when the Jacobian loses rank. Near singularities, some Cartesian directions require very large joint velocities or become unavailable.
@@ -126,7 +126,7 @@ Collision checks must consider self-collision, robot-versus-product, fixtures, t
 
 A path describes geometric configurations. A trajectory adds time:
 
-$$q=q(t),\\quad \\dot q(t),\\quad \\ddot q(t)$$
+$$q=q(t),\quad \dot q(t),\quad \ddot q(t)$$
 
 Waypoint-only checks can miss collisions between samples. Use continuous or sufficiently conservative swept-volume validation for demanding applications.
 
@@ -136,7 +136,7 @@ Waypoint-only checks can miss collisions between samples. Use continuous or suff
 
 A quintic time-scaling function is:
 
-$$s(u)=10u^3-15u^4+6u^5,\\quad u\\in[0,1]$$
+$$s(u)=10u^3-15u^4+6u^5,\quad u\in[0,1]$$
 
 For a scalar joint moving from q0 to qf over duration T:
 
@@ -150,7 +150,7 @@ It has zero endpoint velocity and acceleration. Real trajectories may also need 
 
 A common manipulator equation is:
 
-$$M(q)\\ddot q+C(q,\\dot q)\\dot q+g(q)+\\tau_f=\\tau$$
+$$M(q)\ddot q+C(q,\dot q)\dot q+g(q)+\tau_f=\tau$$
 
 M is joint-space inertia, C represents Coriolis and centrifugal effects, g is gravity torque, tau_f models friction, and tau is applied torque.
 
@@ -162,7 +162,7 @@ The Python lab implements a simplified planar two-link rigid-body model. It omit
 
 A controller compares desired and measured state: e(t) = r(t) - y(t).
 
-$$u(t)=K_p e(t)+K_i\\int e(t)dt+K_d\\frac{de(t)}{dt}$$
+$$u(t)=K_p e(t)+K_i\int e(t)dt+K_d\frac{de(t)}{dt}$$
 
 Proportional action responds to present error; integral action to accumulated error; derivative action to error rate and can amplify noise. Practical controllers need output limits, anti-windup, derivative filtering, correct sample time, and a clear controlled variable.
 
@@ -176,7 +176,7 @@ Common sensors include RGB/RGB-D cameras, LiDAR, encoders, IMUs, force/torque se
 
 For a pinhole camera, a depth pixel (u,v) with depth Z is back-projected as:
 
-$$X=(u-c_x)Z/f_x,\\quad Y=(v-c_y)Z/f_y$$
+$$X=(u-c_x)Z/f_x,\quad Y=(v-c_y)Z/f_y$$
 
 The point is in the camera optical frame, not automatically the robot base frame. Apply a calibrated camera-to-robot transform. Check depth units, invalid pixels, intrinsics, distortion, timestamps, and calibration.
 
@@ -184,7 +184,7 @@ Point clouds are 3D samples; meshes represent surfaces using vertices and faces.
 
 A simple inverse-variance weighted scalar estimate is:
 
-$$\\hat x=\\frac{\\sum_i x_i/\\sigma_i^2}{\\sum_i 1/\\sigma_i^2}$$
+$$\hat x=\frac{\sum_i x_i/\sigma_i^2}{\sum_i 1/\sigma_i^2}$$
 
 This assumes compatible measurements and independent, unbiased Gaussian errors. Real systems may require Kalman filters, extended/unscented Kalman filters, or factor graphs.
 

@@ -196,6 +196,7 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 10 | [ROS 2 and MoveIt 2 Integration](courses/ros2_moveit2_integration.md) | Build a complete planning and execution software workflow. |
 | 11 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
 | 12 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
+| 13 | [Complete Robotics Engineering Crash Course](courses/robotics_engineering_crash_course.md) | Connect core robotics disciplines through Python labs, examinations, and an integrated engineering assignment. |
 
 ## How the courses connect
 
