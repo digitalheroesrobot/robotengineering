@@ -135,12 +135,12 @@ Xacro is an XML macro language that generates URDF. Use properties for shared di
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="teaching_arm">
   <xacro:property name="upper_arm_length" value="0.32"/>
   <xacro:macro name="simple_link" params="name length mass">
-    <link name="\${name}">
-      <visual><geometry><box size="0.06 0.06 \${length}"/></geometry></visual>
-      <collision><geometry><box size="0.06 0.06 \${length}"/></geometry></collision>
+    <link name="${name}">
+      <visual><geometry><box size="0.06 0.06 ${length}"/></geometry></visual>
+      <collision><geometry><box size="0.06 0.06 ${length}"/></geometry></collision>
       <inertial>
-        <origin xyz="0 0 \${length/2}" rpy="0 0 0"/>
-        <mass value="\${mass}"/>
+        <origin xyz="0 0 ${length/2}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
         <inertia ixx="0.01" ixy="0" ixz="0"
                  iyy="0.01" iyz="0" izz="0.002"/>
       </inertial>
@@ -148,7 +148,7 @@ Xacro is an XML macro language that generates URDF. Use properties for shared di
   </xacro:macro>
   <link name="base_link"/>
   <xacro:simple_link name="upper_arm_link"
-                     length="\${upper_arm_length}" mass="2.0"/>
+                     length="${upper_arm_length}" mass="2.0"/>
   <joint name="shoulder_joint" type="revolute">
     <parent link="base_link"/><child link="upper_arm_link"/>
     <origin xyz="0 0 0.15" rpy="0 0 0"/>
