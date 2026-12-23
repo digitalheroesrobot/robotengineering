@@ -34,7 +34,7 @@ class TestURDF(unittest.TestCase):
         self.assertFalse(validate_urdf_text(bad).valid)
 
     def test_missing_inertial_warns(self):
-        bad = SAMPLE_URDF.replace('<inertial><mass value="2.0"/>', '')
+        bad = SAMPLE_URDF.replace('  <inertial><mass value="2.0"/>\n    <inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.01"/>\n  </inertial>\n', '')
         self.assertTrue(validate_urdf_text(bad).valid)
         self.assertTrue(validate_urdf_text(bad).warnings)
 
