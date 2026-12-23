@@ -197,6 +197,7 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 11 | [Multi-Robot Cell Planning and Integration](courses/multi_robot_cell_integration.md) | Coordinate multiple robots sharing one work cell. |
 | 12 | [Integrated Robotic Painting Capstone](courses/robotic_painting_capstone.md) | Design, validate, simulate, and document the complete painting workflow. |
 | 13 | [Complete Robotics Engineering Crash Course](courses/robotics_engineering_crash_course.md) | Connect core robotics disciplines through Python labs, examinations, and an integrated engineering assignment. |
+| 14 | [Advanced Robotics Engineering: Mathematics to Working Algorithms](courses/advanced_robotics_engineering.md) | Derive and implement Jacobians, iterative IK, trajectory profiles, RRT, registration, estimation, and robust PID in Python. |
 
 ## How the courses connect
 
