@@ -5,7 +5,7 @@ class TestCourses23To47(unittest.TestCase):
  def test23(self): self.assertEqual(r.ex23_standardize([[1,2],[3,2]],[[2,2]])[0].tolist(),[[0,0]])
  def test24(self): np.testing.assert_allclose(r.ex24_linear_regression([[0],[1],[2]],[1,3,5]),[2,1])
  def test25(self): self.assertAlmostEqual(float(r.ex25_softmax([[1,2]]).sum()),1)
- def test26(self): self.assertAlmostEqual(r.ex26_q_update([[0,0],[1,2]],0,1,1,1,.5,.9)[0,1],1.9)
+ def test26(self): self.assertAlmostEqual(r.ex26_q_update([[0,0],[1,2]],0,1,1,1,.5,.9)[0,1],1.4)
  def test27(self): self.assertEqual(r.ex27_nearest_demo([[0],[1]],[[2],[3]],[.9]).tolist(),[3])
  def test28(self): self.assertAlmostEqual(r.ex28_rgb_to_gray([[[255,255,255]]])[0,0],255)
  def test29(self): self.assertAlmostEqual(r.ex29_iou([0,0,2,2],[1,1,3,3]),1/7)
