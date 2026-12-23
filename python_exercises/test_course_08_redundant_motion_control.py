@@ -92,5 +92,43 @@ class TestImpedance(unittest.TestCase):
             model.step(0.1, 0.0, 0.0)
 
 
+class TestSamplingBasedPlanners(unittest.TestCase):
+    @staticmethod
+    def _free_state(q):
+        return bool(np.all(q >= 0.0) and np.all(q <= 1.0))
+
+    @staticmethod
+    def _free_edge(a, b):
+        # No obstacles: every straight edge inside the unit box is valid.
+        return bool(np.all(a >= 0.0) and np.all(a <= 1.0) and
+                    np.all(b >= 0.0) and np.all(b <= 1.0))
+
+    def test_rrt_connect_finds_path(self):
+        start, goal = np.array([0.1, 0.1]), np.array([0.9, 0.9])
+        path = rrt_connect(start, goal, [[0, 1], [0, 1]],
+                           self._free_state, self._free_edge, seed=11)
+        self.assertIsNotNone(path)
+        np.testing.assert_allclose(path[0], start)
+        np.testing.assert_allclose(path[-1], goal)
+        self.assertTrue(all(self._free_edge(a, b) for a, b in zip(path, path[1:])))
+
+    def test_rrt_star_finds_path(self):
+        start, goal = np.array([0.1, 0.1]), np.array([0.9, 0.9])
+        path = rrt_star(start, goal, [[0, 1], [0, 1]],
+                        self._free_state, self._free_edge,
+                        max_iterations=500, seed=13)
+        self.assertIsNotNone(path)
+        np.testing.assert_allclose(path[0], start)
+        np.testing.assert_allclose(path[-1], goal)
+
+    def test_planners_reject_invalid_start(self):
+        with self.assertRaises(ValueError):
+            rrt_connect([1.2, 0.1], [0.9, 0.9], [[0, 1], [0, 1]],
+                        self._free_state, self._free_edge)
+        with self.assertRaises(ValueError):
+            rrt_star([1.2, 0.1], [0.9, 0.9], [[0, 1], [0, 1]],
+                     self._free_state, self._free_edge)
+
+
 if __name__ == "__main__":
     unittest.main()

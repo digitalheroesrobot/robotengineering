@@ -244,6 +244,168 @@ class CartesianImpedance1D:
         return self.position, self.velocity, acceleration
 
 
+
+def _nearest_index(nodes, target):
+    return min(range(len(nodes)), key=lambda i: float(np.linalg.norm(nodes[i]-target)))
+
+
+def _steer(source, target, step_size):
+    delta = target-source
+    distance = float(np.linalg.norm(delta))
+    if distance <= step_size:
+        return target.copy()
+    return source + delta*(step_size/distance)
+
+
+def _trace_tree(nodes, parents, index):
+    path = []
+    while index != -1:
+        path.append(nodes[index].copy())
+        index = parents[index]
+    return path[::-1]
+
+
+def rrt_connect(start, goal, bounds, state_valid, edge_valid,
+                step_size=0.15, max_iterations=4000, seed=0):
+    """Bidirectional RRT-Connect in a generic Euclidean configuration space.
+
+    state_valid(q) checks a configuration; edge_valid(a,b) must validate the
+    entire interpolated edge, not just its endpoints. Joint-angle wrapping and
+    robot-specific collision checking belong in these callbacks.
+    """
+    start, goal = np.asarray(start, float), np.asarray(goal, float)
+    limits = np.asarray(bounds, float)
+    if start.ndim != 1 or goal.shape != start.shape or limits.shape != (start.size, 2):
+        raise ValueError("start/goal must be matching vectors and bounds Nx2")
+    if not np.all(np.isfinite(start)) or not np.all(np.isfinite(goal)) or not np.all(np.isfinite(limits)):
+        raise ValueError("Planner inputs must be finite")
+    if np.any(limits[:, 0] >= limits[:, 1]) or step_size <= 0 or max_iterations < 1:
+        raise ValueError("Invalid bounds or planner parameters")
+    if not state_valid(start) or not state_valid(goal):
+        raise ValueError("Start and goal must be valid states")
+    if np.linalg.norm(start-goal) <= 1e-12:
+        return np.vstack((start, goal))
+    rng = np.random.default_rng(seed)
+    nodes_a, parents_a = [start.copy()], [-1]
+    nodes_b, parents_b = [goal.copy()], [-1]
+    a_is_start = True
+
+    def extend(nodes, parents, target):
+        nearest = _nearest_index(nodes, target)
+        candidate = _steer(nodes[nearest], target, step_size)
+        if np.linalg.norm(candidate-nodes[nearest]) <= 1e-12:
+            return "reached", nearest
+        if not state_valid(candidate) or not edge_valid(nodes[nearest], candidate):
+            return "trapped", nearest
+        nodes.append(candidate)
+        parents.append(nearest)
+        idx = len(nodes)-1
+        status = "reached" if np.linalg.norm(candidate-target) <= 1e-10 else "advanced"
+        return status, idx
+
+    for _ in range(max_iterations):
+        sample = rng.uniform(limits[:, 0], limits[:, 1])
+        status_a, idx_a = extend(nodes_a, parents_a, sample)
+        if status_a != "trapped":
+            # CONNECT: repeatedly extend the opposite tree toward the new node.
+            while True:
+                status_b, idx_b = extend(nodes_b, parents_b, nodes_a[idx_a])
+                if status_b != "advanced":
+                    break
+            if status_b == "reached" and np.linalg.norm(nodes_b[idx_b]-nodes_a[idx_a]) <= 1e-8:
+                path_a = _trace_tree(nodes_a, parents_a, idx_a)
+                path_b = _trace_tree(nodes_b, parents_b, idx_b)
+                if a_is_start:
+                    return np.asarray(path_a + path_b[-2::-1])
+                return np.asarray(path_b + path_a[-2::-1])
+        nodes_a, nodes_b = nodes_b, nodes_a
+        parents_a, parents_b = parents_b, parents_a
+        a_is_start = not a_is_start
+    return None
+
+
+def rrt_star(start, goal, bounds, state_valid, edge_valid,
+             step_size=0.15, max_iterations=3000, goal_threshold=0.2,
+             neighbor_radius=0.35, seed=0):
+    """Basic RRT* with parent selection, rewiring, and descendant cost updates.
+
+    This is an educational Euclidean-space implementation. A production planner
+    needs a robot-aware metric, robust continuous collision checking, informed
+    sampling/termination criteria, and dynamic feasibility validation.
+    """
+    start, goal = np.asarray(start, float), np.asarray(goal, float)
+    limits = np.asarray(bounds, float)
+    if start.ndim != 1 or goal.shape != start.shape or limits.shape != (start.size, 2):
+        raise ValueError("start/goal must be matching vectors and bounds Nx2")
+    if not np.all(np.isfinite(start)) or not np.all(np.isfinite(goal)) or not np.all(np.isfinite(limits)):
+        raise ValueError("Planner inputs must be finite")
+    if (np.any(limits[:, 0] >= limits[:, 1]) or step_size <= 0 or
+            max_iterations < 1 or goal_threshold <= 0 or neighbor_radius <= 0):
+        raise ValueError("Invalid RRT* parameters")
+    if not state_valid(start) or not state_valid(goal):
+        raise ValueError("Start and goal must be valid states")
+    if np.linalg.norm(start-goal) <= 1e-12:
+        return np.vstack((start, goal))
+    rng = np.random.default_rng(seed)
+    nodes, parents, costs = [start.copy()], [-1], [0.0]
+    best_goal_parent, best_goal_cost = None, float("inf")
+
+    def descendants_cost_update(root):
+        queue = [root]
+        while queue:
+            parent_idx = queue.pop(0)
+            for child_idx, p_idx in enumerate(parents):
+                if p_idx == parent_idx:
+                    costs[child_idx] = costs[parent_idx] + float(np.linalg.norm(nodes[child_idx]-nodes[parent_idx]))
+                    queue.append(child_idx)
+
+    for _ in range(max_iterations):
+        sample = goal if rng.random() < 0.12 else rng.uniform(limits[:, 0], limits[:, 1])
+        nearest = _nearest_index(nodes, sample)
+        candidate = _steer(nodes[nearest], sample, step_size)
+        if (np.linalg.norm(candidate-nodes[nearest]) <= 1e-12 or
+                not state_valid(candidate) or not edge_valid(nodes[nearest], candidate)):
+            continue
+        near = [i for i, node in enumerate(nodes)
+                if np.linalg.norm(node-candidate) <= neighbor_radius]
+        if nearest not in near:
+            near.append(nearest)
+        parent = min(
+            (i for i in near if edge_valid(nodes[i], candidate)),
+            key=lambda i: costs[i] + float(np.linalg.norm(nodes[i]-candidate)),
+            default=nearest
+        )
+        nodes.append(candidate)
+        parents.append(parent)
+        costs.append(costs[parent] + float(np.linalg.norm(nodes[parent]-candidate)))
+        new_idx = len(nodes)-1
+
+        # Rewire neighbors through the new node when this lowers their cost.
+        ancestors = set()
+        k = parent
+        while k != -1:
+            ancestors.add(k)
+            k = parents[k]
+        for idx in near:
+            if idx == parent or idx in ancestors:
+                continue
+            proposed = costs[new_idx] + float(np.linalg.norm(nodes[idx]-candidate))
+            if proposed + 1e-12 < costs[idx] and edge_valid(candidate, nodes[idx]):
+                parents[idx] = new_idx
+                costs[idx] = proposed
+                descendants_cost_update(idx)
+
+        goal_distance = float(np.linalg.norm(candidate-goal))
+        if goal_distance <= goal_threshold and edge_valid(candidate, goal):
+            total = costs[new_idx] + goal_distance
+            if total < best_goal_cost:
+                best_goal_parent, best_goal_cost = new_idx, total
+
+    if best_goal_parent is None:
+        return None
+    return np.asarray(_trace_tree(nodes, parents, best_goal_parent) + [goal.copy()])
+
+
 def demo():
     S, M, lo, hi = make_seven_dof_teaching_arm()
     q_goal = np.array([0.25, -0.35, 0.45, 0.2, -0.3, 0.25, -0.15])
