@@ -160,6 +160,22 @@ This course includes homogeneous transformation matrices, rotation and translati
 
 ---
 
+
+## 13. Complete Robotics Engineering Crash Course
+
+A Python-first engineering course connecting mathematics, coordinate frames, kinematics, Jacobians, motion planning, dynamics, control, 3D perception, sensor fusion, ROS 2/MoveIt 2, simulation, industrial robotics, and AI. Includes derivations, a NumPy lab, exercises, a 25-question examination, and executable answer tests.
+
+[Start the Complete Robotics Engineering Crash Course](courses/robotics_engineering_crash_course.md)
+
+**Python lab:** python_exercises/course_06_robotics_foundations.py
+
+**Executable answer tests:** python_exercises/test_course_06_robotics_foundations.py
+
+~~~bash
+python python_exercises/course_06_robotics_foundations.py
+python -m unittest discover -s python_exercises -p "test_course_06*.py" -v
+~~~
+
 # Complete Robot Engineering Curriculum
 
 This curriculum progresses from fundamental robot kinematics to a validated, integrated robotic painting system. Each course builds on the concepts introduced earlier.
