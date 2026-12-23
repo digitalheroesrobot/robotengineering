@@ -207,6 +207,7 @@ This curriculum progresses from fundamental robot kinematics to a validated, int
 | 18 | [Practise — AT4 Timed Replay, Motion Preflight, and Simulation Execution](courses/practise_at4_timed_replay_and_simulation_execution.md) | Understand paired paint exports, global conveyor timing, controller polynomial reconstruction, FK geometry verification, C2 approach/transfer/braking phases, moving-scene collision checks, strict preflight, and fake-controller result verification. |
 | 19 | [Practise — ATX Axial Pose Feasibility Across Conveyor Positions](courses/practise_atx_axial_pose_feasibility.md) | Study product-to-robot transforms, axial IK, conservative reach-envelope screening, World-X station ranking, CAD identity checks, collision validation, sampled feasibility intervals, and unresolved-result semantics. |
 | 20 | [Practise — High-Performance IK, FK, and Cartesian Solving](courses/high_performance_ik_fk_cartesian_solving.md) | Study analytic Jacobians, damped least squares, warm starts, branch tracking, batched FK, optional CUDA proposals, parallel IK, sparse optimizer Jacobians, Cartesian continuity, and independent validation. |
+| 21 | [Practise — GPU Acceleration and CUDA Performance Engineering for Robotics](courses/gpu_acceleration_and_cuda_performance_engineering.md) | Study GPU/CPU workload partitioning, CUDA memory transfers, batched FK/Jacobians/DLS, optional backend and CPU fallback, crossover thresholds, numerical precision, profiling, and end-to-end benchmarking. |
 
 ## How the courses connect
 
