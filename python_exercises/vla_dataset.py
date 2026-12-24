@@ -62,7 +62,7 @@ def parse_record(record: Any) -> VLARow:
     missing = sorted(_REQUIRED - record.keys())
     if missing:
         raise DatasetValidationError(f"missing required fields: {', '.join(missing)}")
-    if record["schema_version"] != SCHEMA_VERSION:
+    if isinstance(record["schema_version"], bool) or record["schema_version"] != SCHEMA_VERSION:
         raise DatasetValidationError(f"unsupported schema_version: {record['schema_version']!r}")
     string_fields = ("episode_id", "frame_id", "image", "instruction", "robot_id",
                      "base_frame", "tcp_frame", "calibration_id")
@@ -80,7 +80,7 @@ def parse_record(record: Any) -> VLARow:
         if norm < 1e-8 or abs(norm - 1.0) > 1e-3:
             raise DatasetValidationError(f"{name} must be normalized (xyzw)")
     phase = record["target_phase"]
-    if isinstance(phase, bool) or phase not in (0, 1):
+    if isinstance(phase, bool) or not isinstance(phase, int) or phase not in (0, 1):
         raise DatasetValidationError("target_phase must be 0 (stop) or 1 (continue)")
     return VLARow(
         schema_version=SCHEMA_VERSION,
