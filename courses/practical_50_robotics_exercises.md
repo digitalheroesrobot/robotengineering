@@ -8,10 +8,10 @@ Every exercise has a reference answer in `python_exercises/practical_50_robotics
 
 ## Setup
 
-Python 3.10+ and NumPy are sufficient. No robot, ROS 2, MoveIt, Open3D, CUDA, or hardware controller is required.
+Python 3.10.x and the pinned NumPy dependency in `requirements.txt` are the supported baseline. No robot, ROS 2, MoveIt, Open3D, CUDA, or hardware controller is required.
 
 ```bash
-python -m pip install numpy
+python -m pip install -r requirements.txt
 python python_exercises/practical_50_robotics.py
 python -m unittest discover -s python_exercises -p "test_practical_50_robotics.py" -v
 ```
