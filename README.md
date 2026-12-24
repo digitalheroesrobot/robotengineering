@@ -94,6 +94,7 @@ Run from the repository root with the activated Python 3.10.x virtual environmen
 ```bash
 for pattern in \
   "test_course_00*.py" \
+  "test_course_01*.py" \
   "test_course_03*.py" \
   "test_course_05*.py" \
   "test_course_06*.py" \
