@@ -26,6 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_reference_labs.ipynb
+          python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_reference_labs.ipynb
           for pattern in \
             "test_course_00*.py" \
             "test_course_03*.py" \
@@ -39,3 +40,11 @@ jobs:
           do
             python -m unittest discover -s python_exercises -p "$pattern" -v
           done
+
+      - name: Upload executed Jupyter notebook
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: executed-robotics-jupyter-lab-python-3.10
+          path: notebooks/robotics_reference_labs.ipynb
+          if-no-files-found: error
