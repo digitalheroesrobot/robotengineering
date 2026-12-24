@@ -9,7 +9,7 @@
 
 Build a compact vision-language-action (VLA) model from random initialization. Given a camera observation, a bounded natural-language task instruction, and the measured robot state, the model proposes a short-horizon Cartesian action. A separate deterministic robotics layer validates the proposal using frame-aware geometry, workspace limits, IK, collision checking, and motion planning.
 
-The model is a learned proposal generator, not a safety controller or motion planner.
+The model is a learned proposal generator, not a safety controller or motion planner. The reference implementation includes a JSONL dataset loader, episode-level splitter, tokenizer, student-built CNN/attention/fusion policy, training/evaluation helpers, typed inference adapter, and a fail-closed simulation validation gate. It does not include a production data recorder, a vendor-specific ROS 2/MoveIt adapter, or hardware execution.
 
 ## System architecture
 
@@ -42,7 +42,7 @@ The first version predicts a bounded Cartesian target, not raw motor commands:
 - optional short action chunk with a fixed horizon and explicit timestamps;
 - task/phase label and calibrated evaluation score.
 
-The initial implementation should use a single target pose plus a stop/continue phase. Add multi-step action chunks only after single-step evaluation is reliable.
+The initial implementation uses a single target pose plus an explicit stop/continue phase (0=stop, 1=continue). The predicted translation is a delta from the measured TCP position. Add multi-step action chunks only after single-step evaluation is reliable.
 
 ## Implementation milestones
 
