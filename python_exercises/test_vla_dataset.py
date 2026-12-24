@@ -64,7 +64,7 @@ class TestVLADataset(unittest.TestCase):
             (root / "images").mkdir()
             (root / "images/frame.png").touch()
             rows = [sample(), sample(episode="ep2", frame="f2", timestamp=2.0, robot_id="robot2")]
-            (root / "manifest.jsonl").write_text("\\n".join(map(json.dumps, rows)), encoding="utf-8")
+            (root / "manifest.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
             with self.assertRaisesRegex(dataset.DatasetValidationError, "one manifest"):
                 dataset.VLADataset(root)
 
