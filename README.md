@@ -42,6 +42,10 @@ A structured, engineering-first learning repository for robotics. The curriculum
 
 The detailed prerequisites and mapping are maintained in the [curriculum guide](curriculum/README.md). The course documents remain at their established paths so existing links and references continue to work.
 
+## From-scratch AI engineering
+
+- **[From-Scratch AI and Robotics Engineering](courses/from_scratch_ai_robotics_engineering.md)** — 24 practical modules covering NumPy implementations, OpenCV vision, student-built PyTorch models, Transformers, robot learning, VLA, and world models. Frameworks are allowed; pretrained checkpoints are not the core learning path.
+
 ## Teaching and engineering principles
 
 - **Derive before using:** explain the mathematical model and assumptions behind an algorithm.
