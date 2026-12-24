@@ -27,6 +27,7 @@ jobs:
           set -euo pipefail
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_reference_labs.ipynb
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_fundamentals_lab.ipynb
+          python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_ai_2026_lab.ipynb
           for pattern in \
             "test_course_00*.py" \
             "test_course_01*.py" \
@@ -37,6 +38,7 @@ jobs:
             "test_course_08*.py" \
             "test_course_09*.py" \
             "test_ai_robotics_courses_23_47.py" \
+            "test_robotics_ai_2026.py" \
             "test_practical_50_robotics.py"
           do
             python -m unittest discover -s python_exercises -p "$pattern" -v
@@ -50,4 +52,5 @@ jobs:
           path: |
             notebooks/robotics_reference_labs.ipynb
             notebooks/robotics_fundamentals_lab.ipynb
+            notebooks/robotics_ai_2026_lab.ipynb
           if-no-files-found: error

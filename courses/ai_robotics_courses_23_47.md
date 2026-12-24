@@ -2,6 +2,8 @@
 
 This track adds modern AI to classical robotics without replacing coordinate transforms, kinematics, motion planning, collision checking, controller limits, or independent safety functions. Each course includes learning outcomes, concepts, a practical lab, evaluation expectations, and an engineering boundary.
 
+**2026 update:** For current robot-learning, embodied-AI, VLA, world-model, sim-to-real, and generative-action topics, continue with the [2026 Robotics, AI, and Embodied AI lecture series](robotics_ai_2026.md) and its [Python/Jupyter laboratory](../notebooks/robotics_ai_2026_lab.ipynb). The new series supplements these Courses 23–47; it does not replace them.
+
 ## Course 23 — Python for AI Engineering
 
 **Learning outcomes:** Explain the core methods; design a reproducible pipeline with explicit units, frames, and timestamps; implement and test a small algorithm; evaluate it against a deterministic baseline; document failure modes.

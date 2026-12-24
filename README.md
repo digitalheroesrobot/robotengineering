@@ -27,6 +27,7 @@ A structured, engineering-first learning repository for robotics. The curriculum
 | VI. Robotics software and systems | Python/C++, ROS 2, MoveIt 2, simulation, Qt interfaces, multi-robot integration | ROS 2/MoveIt 2; URDF/Xacro/SRDF; Qt HUD; multi-robot cell integration |
 | VII. Perception and intelligent robotics | Point clouds, vision, pose estimation, sensor fusion, learning, AI reliability | Open3D; AI and Robotics Courses 23–47 |
 | VIII. Industrial robotics and research practice | Conveyor painting, process constraints, validation, GPU performance, integrated projects | AT2, AT4, ATX practice courses; GPU engineering; 50 exercises; capstones |
+| IX. 2026 AI and embodied robotics | Robot learning, Transformers, VLA, world models, sim-to-real, reward models, robust evaluation | 2026 Robotics, AI, and Embodied AI lecture series |
 
 ### Recommended learning sequence
 
@@ -55,6 +56,8 @@ The detailed prerequisites and mapping are maintained in the [curriculum guide](
 
 - [Robotics Fundamentals — 12-lecture series](courses/robotics_fundamentals_lecture_series.md) — mathematical, mechanical, kinematic, dynamic, sensing, and control foundations with a Python 3.10.x lab.
 - [Robotics Fundamentals Jupyter lab](notebooks/robotics_fundamentals_lab.ipynb) — executable companion notebook.
+- [2026 Robotics, AI, and Embodied AI](courses/robotics_ai_2026.md) — 18 lectures covering deep learning, Transformers, perception, state estimation, robot learning, VLA models, world models, sim-to-real, and safety.
+- [2026 AI and Robotics Python lab](notebooks/robotics_ai_2026_lab.ipynb) — NumPy-only examples, metrics, action validation, and reproducible tests.
 
 - [Jupyter robotics reference laboratory](notebooks/robotics_reference_labs.ipynb) — runnable notebook demonstrations using the same reference implementation and Python 3.10.x environment as the automated tests.
 
