@@ -17,7 +17,7 @@ def sample(episode="ep1", frame="f1", timestamp=1.0, **changes):
         "current_tcp_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
         "target_tcp_position_m": [0.2, 0.0, 0.3],
         "target_tcp_quaternion_xyzw": [0.0, 0.0, 0.0, 1.0],
-        "calibration_id": "camera-cal-001",
+        "calibration_id": "camera-cal-001", "target_phase": 1,
     }
     row.update(changes)
     return row
