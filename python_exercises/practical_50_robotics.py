@@ -207,13 +207,14 @@ def ex47_cubic_hermite(p0,v0,p1,v1,duration,u):
     return h00*np.asarray(p0)+h10*duration*np.asarray(v0)+h01*np.asarray(p1)+h11*duration*np.asarray(v1)
 def ex48_phase_boundary_check(times,positions,velocities,position_tol=1e-6,velocity_tol=1e-5):
     t=np.asarray(times,float); p=np.asarray(positions,float); v=np.asarray(velocities,float)
-    if len(t)<=2 or np.any(np.diff(t)<=0): raise ValueError("strictly increasing times required")
+    if len(t)<2 or np.any(~np.isfinite(t)) or np.any(np.diff(t)<=0): raise ValueError("at least two finite, strictly increasing times required")
     return {"time_monotonic":True,"position_continuous":bool(np.linalg.norm(p[1:]-p[:-1],axis=1).max()<=position_tol),
             "velocity_continuous":bool(np.linalg.norm(v[1:]-v[:-1],axis=1).max()<=velocity_tol)}
 def ex49_batched_fk_2r(configurations,l1=1.0,l2=1.0):
     Q=np.asarray(configurations,float)
     if Q.ndim!=2 or Q.shape[1]!=2: raise ValueError("expected Nx2 joint configurations")
-    q1,q2=Q[:0,0],Q[:,1]
+    if not np.all(np.isfinite(Q)): raise ValueError("joint configurations must be finite")
+    q1,q2=Q[:,0],Q[:,1]
     return np.column_stack((l1*np.cos(q1)+l2*np.cos(q1+q2),l1*np.sin(q1)+l2*np.sin(q1+q2)))
 def ex50_benchmark_speedup(reference_seconds,candidate_seconds):
     if reference_seconds<=0 or candidate_seconds<=0: raise ValueError("times must be positive")
