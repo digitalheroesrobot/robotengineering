@@ -54,7 +54,7 @@ The initial implementation should use a single target pose plus a stop/continue 
 4. Exclude stale, malformed, uncalibrated, or safety-invalid demonstrations.
 5. Keep a small, human-inspected golden evaluation set.
 
-**Deliverable:** dataset schema, loader, audit report, episode-level split test.
+**Deliverable:** [dataset schema and training guide](vla_dataset_format.md), JSONL loader, calibration/frame checks, and episode-level split tests.
 
 ### Milestone 2 — Vision and language from scratch
 
@@ -64,7 +64,7 @@ The initial implementation should use a single target pose plus a stop/continue 
 - Implement the Transformer attention/fusion block in student code; compare against PyTorch primitives only after the reference implementation passes tests.
 - Do not load pretrained weights or call hosted inference APIs.
 
-**Deliverable:** visual feature tests, tokenizer tests, attention tests, overfit-one-batch experiment.
+**Reference implementation:** `python_exercises/vla_model.py` implements a compact CNN, trainable token/position embeddings, explicit multi-head self-attention, residual Transformer blocks, multimodal fusion, and prediction heads from random initialization. `python_exercises/vla_tokenizer.py` provides the fitted vocabulary tokenizer.\n\n**Deliverable:** visual feature tests, tokenizer tests, attention tests, and an overfit-one-batch experiment.
 
 ### Milestone 3 — Robot-state encoder and action head
 
@@ -75,11 +75,11 @@ The initial implementation should use a single target pose plus a stop/continue 
 - Report position error in millimetres and orientation geodesic error in degrees.
 - Compare against simple baselines: fixed target, image-centroid heuristic, and state-only MLP.
 
-**Deliverable:** reproducible training script, loss curves, held-out episode metrics, model card.
+**Reference implementation:** `python_exercises/vla_training.py`, `python_exercises/train_vla.py`, and `python_exercises/vla_evaluate.py` provide training, validation checkpoint selection, and held-out Cartesian metrics.\n\n**Deliverable:** reproducible training script, loss curves, held-out episode metrics, model card.
 
 ### Milestone 4 — Action contract and deterministic validation
 
-Use the reference contract in `python_exercises/vla_action_contract.py`.
+Use `python_exercises/vla_inference_adapter.py` to compose a typed proposal from the measured TCP state and model prediction, then validate it with `python_exercises/vla_action_contract.py`. The adapter does not clamp predictions or certify safety. `python_exercises/vla_simulation_gate.py` demonstrates fail-closed sequencing of IK, endpoint validity, full-path planning, and full-path validation through injected interfaces.
 
 Reject a proposal unless all of the following are true:
 
