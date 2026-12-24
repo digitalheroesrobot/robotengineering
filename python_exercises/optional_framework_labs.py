@@ -107,6 +107,8 @@ def build_student_attention(embed_dim, num_heads=1):
             if padding_mask is not None:
                 if padding_mask.shape != (batch, length):
                     raise ValueError("padding_mask must have shape (batch, sequence_length)")
+                if torch.any(torch.all(padding_mask, dim=1)):
+                    raise ValueError("each sequence must contain at least one unmasked token")
                 scores = scores.masked_fill(padding_mask[:, None, None, :], float("-inf"))
             weights = torch.softmax(scores, dim=-1)
             attended = weights @ v
