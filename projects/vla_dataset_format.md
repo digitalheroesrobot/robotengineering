@@ -34,7 +34,7 @@ This is the canonical input format for the from-scratch VLA course. It stores sy
 
 target_phase is 0 for stop and 1 for continue. Positions are metres, joint angles radians, timestamps seconds, and quaternions normalized xyzw. base_frame and tcp_frame explicitly identify the robot coordinate convention. calibration_id identifies the camera-to-robot calibration used for capture.
 
-The loader checks required fields, schema version, finite numeric values, quaternion normalization, phase labels, image existence, path traversal, duplicate frame IDs, and strictly increasing timestamps within each episode. OpenCV decoding is lazy and optional until image access.
+One manifest is intentionally restricted to a single robot ID, base/TCP frame pair, joint count, and calibration ID; create separate manifests when any of these change. The loader checks required fields, schema version, finite numeric values, quaternion normalization, phase labels, image existence, path traversal, duplicate frame IDs, and strictly increasing timestamps within each episode. OpenCV decoding is lazy and optional until image access.
 
 ## Episode-level splitting
 
