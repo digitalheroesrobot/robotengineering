@@ -13,7 +13,7 @@ class TestCourses23To47(unittest.TestCase):
  def test31(self):
   a=np.array([[0,0,0],[1,0,0],[0,1,0],[0,0,1.]])
   th=.3; R=np.array([[np.cos(th),-np.sin(th),0],[np.sin(th),np.cos(th),0],[0,0,1]])
-  rr,t=r.ex31_rigid_transform(a,a@R.T+[1,2,3]); np.testing.assert_allclose(rr,R); np.testing.assert_allclose(t,[1,2,3])
+  rr,t=r.ex31_rigid_transform(a,a@R.T+[1,2,3]); np.testing.assert_allclose(rr,R,atol=1e-12); np.testing.assert_allclose(t,[1,2,3],atol=1e-12)
  def test32(self): self.assertAlmostEqual(np.linalg.norm(r.ex32_visual_servo_step([3,4],1,.5)),.5)
  def test33(self): self.assertEqual(r.ex33_validate_task('{"verb":"pick","target":"red"}',["pick"])["target"],"red")
  def test34(self): np.testing.assert_allclose(r.ex34_cosine_similarity([1,0],[[1,0],[0,1]]),[1,0])
