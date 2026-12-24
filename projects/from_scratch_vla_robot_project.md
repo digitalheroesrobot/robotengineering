@@ -48,7 +48,8 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 
 ### Milestone 1 — Dataset and coordinate conventions
 
-1. Record image, instruction, joint state, TCP pose, target pose, robot model, calibration version, timestamp, episode ID, and stop/continue label.\n2. Keep one robot ID, base/TCP frame pair, joint count, and calibration ID per manifest; create separate datasets when these change.
+1. Record image, instruction, joint state, TCP pose, target pose, robot model, calibration version, timestamp, episode ID, and stop/continue label.
+2. Keep one robot ID, base/TCP frame pair, joint count, and calibration ID per manifest; create separate datasets when these change.
 2. Store all poses with explicit parent/child frame names and SI units.
 3. Split train/validation/test by complete episode and preferably by physical object/session. Never randomly split adjacent frames from one demonstration.
 4. Exclude stale, malformed, uncalibrated, or safety-invalid demonstrations.
@@ -77,7 +78,9 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 - Report position error in millimetres, orientation geodesic error in degrees, and stop/continue phase accuracy.
 - Compare against simple baselines: fixed target, image-centroid heuristic, and state-only MLP.
 
-**Reference implementation:** `python_exercises/vla_training.py`, `python_exercises/train_vla.py`, and `python_exercises/vla_evaluate.py` provide training, validation checkpoint selection, and held-out Cartesian metrics.\n\n**Deliverable:** reproducible training script, loss curves, held-out episode metrics, model card.
+**Reference implementation:** `python_exercises/vla_training.py`, `python_exercises/train_vla.py`, and `python_exercises/vla_evaluate.py` provide training, validation checkpoint selection, and held-out Cartesian metrics.
+
+**Deliverable:** reproducible training script, loss curves, held-out episode metrics, model card.
 
 ### Milestone 4 — Action contract and deterministic validation
 
