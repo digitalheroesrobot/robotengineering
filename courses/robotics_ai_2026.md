@@ -22,6 +22,10 @@ A review of publicly available 2026 university course outlines and current techn
 
 This synthesis is based on the 2026 course outlines from Cornell, ETH Zurich, KTH, MIT, USC, Princeton, and Johns Hopkins, and on current PyTorch, Hugging Face LeRobot, and NVIDIA Isaac Lab documentation. It is an independently written teaching outline, not a reproduction of those courses.
 
+## From-scratch implementation requirement
+
+This 2026 overview is complemented by the practical [From-Scratch AI and Robotics Engineering course](from_scratch_ai_robotics_engineering.md). OpenCV, PyTorch, NumPy, Open3D, SciPy, ROS 2, and CUDA are permitted engineering tools. Students must implement the central algorithms and model architectures, train models from random initialization, and evaluate them on held-out data. Pretrained checkpoints and opaque end-to-end pipelines are not the core teaching method. See the companion course for 24 modules, code patterns, tests, and projects.
+
 ## 2. Learning outcomes
 
 After completing this track, a student should be able to:
