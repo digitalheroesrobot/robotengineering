@@ -82,11 +82,13 @@ python -m ipykernel install --user --name robotics-py310 --display-name "Python 
 jupyter lab
 ```
 
-Open [the executable robotics reference notebook](notebooks/robotics_reference_labs.ipynb) in JupyterLab. Select the **Python 3.10 (Robotics)** kernel. The notebook imports the same tested reference functions used by the command-line exercises.
+Open [the executable robotics reference notebook](notebooks/robotics_reference_labs.ipynb) in JupyterLab. Select the **Python 3.10 (Robotics)** kernel. The notebook imports the same tested reference functions used by the command-line exercises. GitHub Actions executes the notebook under Python 3.10.x and publishes the executed `.ipynb` as a workflow artifact named `executed-robotics-jupyter-lab-python-3.10`.
 
 ## Running the lightweight reference tests
 
 Run from the repository root with the activated Python 3.10.x virtual environment. For the NumPy-based exercises:
+
+```bash
 for pattern in \
   "test_course_00*.py" \
   "test_course_03*.py" \
