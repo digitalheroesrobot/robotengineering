@@ -186,6 +186,9 @@ For every major topic, follow this sequence:
 
 ## 5. Practical coding pattern
 
+The [optional OpenCV/PyTorch reference lab](../python_exercises/optional_framework_labs.py) provides runnable image inspection, student-defined MLP training, and custom multi-head self-attention. Install its optional dependencies separately; it does not download pretrained weights.
+
+
 ### NumPy: derive and implement a linear model
 
 ```python
