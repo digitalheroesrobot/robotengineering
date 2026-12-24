@@ -37,6 +37,14 @@ class TestVLASimulationGate(unittest.TestCase):
         args = dict(self.args, check_endpoint=lambda solution: False)
         self.assertEqual(validate_and_plan(self.proposal, **args).reason, "endpoint_invalid")
 
+    def test_stop_phase_does_not_enter_ik_or_planning(self):
+        stop = ActionProposal("r1", "base", "tcp", 10.0,
+                              (0.0, 0.0, 0.4), (0.0, 0.0, 0.0, 1.0), phase="stop")
+        args = dict(self.args, solve_ik=lambda proposal: self.fail("IK must not run for stop"))
+        result = validate_and_plan(stop, **args)
+        self.assertTrue(result.accepted)
+        self.assertEqual(result.reason, "stop_requested")
+
     def test_exceptions_fail_closed_and_simulator_only(self):
         args = dict(self.args, plan_full_path=lambda solution: (_ for _ in ()).throw(RuntimeError()))
         self.assertEqual(validate_and_plan(self.proposal, **args).reason, "validation_exception:RuntimeError")
