@@ -21,7 +21,7 @@ jobs:
           python-version: "3.10"
       - name: Install numerical dependency
         run: python -m pip install --upgrade pip -r requirements-notebook.txt
-      # Includes VLA dataset, tokenizer, model, inference-adapter, and simulation-gate tests.
+      # Includes VLA data, tokenizer, model, evaluation, inference, and simulation-gate tests.
       - name: Run dependency-light reference test suites
         shell: bash
         run: |
