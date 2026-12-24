@@ -30,7 +30,7 @@ class VocabularyTokenizer:
     def tokenize(text: str) -> list[str]:
         if not isinstance(text, str):
             raise TypeError("instruction must be a string")
-        return re.findall(r"[a-z0-9]+|[^\\w\\s]", text.lower())
+        return re.findall(r"[a-z0-9]+|[^\w\s]", text.lower())
 
     def fit(self, texts: Iterable[str], min_frequency: int = 1):
         if min_frequency < 1:
