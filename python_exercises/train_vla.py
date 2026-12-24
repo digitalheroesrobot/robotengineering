@@ -48,7 +48,7 @@ def main():
             best_validation, best_epoch = validation_loss, epoch
             save_checkpoint(args.output, model, tokenizer, epoch, {
                 "train_loss": train_loss, "validation_loss": validation_loss, "seed": args.seed})
-    checkpoint = torch.load(args.output, map_location=device, weights_only=False)
+    checkpoint = torch.load(args.output, map_location=device)
     model.load_state_dict(checkpoint["model_state_dict"])
     metrics = evaluate_cartesian(model, test_loader, device)
     report = {"best_epoch": best_epoch, "best_validation_loss": best_validation,
