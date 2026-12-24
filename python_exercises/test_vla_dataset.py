@@ -58,6 +58,16 @@ class TestVLADataset(unittest.TestCase):
             with self.assertRaisesRegex(dataset.DatasetValidationError, "escapes"):
                 dataset.VLADataset(root, verify_images=False)
 
+    def test_rejects_mixed_robot_calibration_metadata(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "images").mkdir()
+            (root / "images/frame.png").touch()
+            rows = [sample(), sample(episode="ep2", frame="f2", timestamp=2.0, robot_id="robot2")]
+            (root / "manifest.jsonl").write_text("\\n".join(map(json.dumps, rows)), encoding="utf-8")
+            with self.assertRaisesRegex(dataset.DatasetValidationError, "one manifest"):
+                dataset.VLADataset(root)
+
     def test_episode_split_has_no_leakage_and_is_reproducible(self):
         rows = [dataset.parse_record(sample(episode=f"ep{i}", frame=f"f{j}", timestamp=float(j)))
                 for i in range(10) for j in range(2)]
