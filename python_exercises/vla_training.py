@@ -51,7 +51,7 @@ class VLAExampleDataset(Dataset):
             "state": torch.from_numpy(state),
             "position_delta": torch.from_numpy(target_delta),
             "quaternion": torch.tensor(row.target_tcp_quaternion_xyzw, dtype=torch.float32),
-            "phase": torch.tensor(0, dtype=torch.long),
+            "phase": torch.tensor(row.target_phase, dtype=torch.long),
         }
 
 
