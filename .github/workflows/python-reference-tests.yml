@@ -40,6 +40,7 @@ jobs:
             "test_ai_robotics_courses_23_47.py" \
             "test_robotics_ai_2026.py" \
             "test_from_scratch_ai.py" \
+            "test_vla_action_contract.py" \
             "test_practical_50_robotics.py"
           do
             python -m unittest discover -s python_exercises -p "$pattern" -v
