@@ -20,7 +20,7 @@ The model is a learned proposal generator, not a safety controller or motion pla
   -> student-built tokenizer + language embedding
   -> robot-state encoder
   -> multimodal fusion / cross-attention
-  -> action-chunk prediction head
+  -> single-step Cartesian action prediction head
   -> typed action proposal
   -> deterministic action contract
   -> FK/IK + collision checking + motion planning
@@ -37,7 +37,7 @@ The model is a learned proposal generator, not a safety controller or motion pla
 
 The first version predicts a bounded Cartesian target, not raw motor commands:
 
-- target position in metres, expressed in a named robot base frame;
+- target position in metres, expressed in a named robot base frame (the reference model predicts a relative translation delta which the inference adapter composes with measured TCP position);
 - target orientation as a normalized quaternion;
 - optional short action chunk with a fixed horizon and explicit timestamps;
 - task/phase label and calibrated evaluation score.
@@ -73,7 +73,7 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 
 - Encode normalized joint positions and current TCP pose.
 - Fuse vision, language, and robot-state features.
-- Predict a bounded target position and normalized quaternion (or a 6D continuous rotation representation).
+- Predict a relative Cartesian translation delta and normalized target quaternion (or a 6D continuous rotation representation); enforce position and orientation step bounds in the deterministic validator.
 - Train from random initialization using supervised demonstration targets.
 - Report position error in millimetres, orientation geodesic error in degrees, and stop/continue phase accuracy.
 - Compare against simple baselines: fixed target, image-centroid heuristic, and state-only MLP.
