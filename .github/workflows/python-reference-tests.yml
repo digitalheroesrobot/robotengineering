@@ -47,6 +47,7 @@ jobs:
             "test_vla_inference_adapter.py" \
             "test_vla_simulation_gate.py" \
             "test_vla_model.py" \
+            "test_vla_evaluate.py" \
             "test_practical_50_robotics.py"
           do
             python -m unittest discover -s python_exercises -p "$pattern" -v
@@ -62,3 +63,19 @@ jobs:
             notebooks/robotics_fundamentals_lab.ipynb
             notebooks/robotics_ai_2026_lab.ipynb
           if-no-files-found: error
+
+  vla-pytorch-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install CPU PyTorch and image dependency
+        run: python -m pip install --upgrade pip numpy opencv-python-headless torch
+      - name: Run from-scratch VLA model and evaluation tests
+        working-directory: python_exercises
+        run: |
+          python -m unittest test_vla_model test_vla_evaluate -v
