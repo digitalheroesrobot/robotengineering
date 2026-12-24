@@ -14,6 +14,23 @@ class TestVLAInferenceAdapter(unittest.TestCase):
         for actual, expected in zip(proposal.position_m, (0.11, 0.18, 0.33)):\n            self.assertAlmostEqual(actual, expected)
         self.assertEqual(proposal.base_frame, "base")
 
+    def test_phase_mapping_and_validation(self):
+        stop = proposal_from_prediction(
+            robot_id="r", base_frame="b", tcp_frame="t", timestamp_s=1.0,
+            current_position_m=(0, 0, 0), predicted_position_delta_m=(0, 0, 0),
+            predicted_quaternion_xyzw=(0, 0, 0, 1), predicted_phase=0)
+        self.assertEqual(stop.phase, "stop")
+        move = proposal_from_prediction(
+            robot_id="r", base_frame="b", tcp_frame="t", timestamp_s=1.0,
+            current_position_m=(0, 0, 0), predicted_position_delta_m=(0, 0, 0),
+            predicted_quaternion_xyzw=(0, 0, 0, 1), predicted_phase=1)
+        self.assertEqual(move.phase, "move")
+        with self.assertRaises(ValueError):
+            proposal_from_prediction(
+                robot_id="r", base_frame="b", tcp_frame="t", timestamp_s=1.0,
+                current_position_m=(0, 0, 0), predicted_position_delta_m=(0, 0, 0),
+                predicted_quaternion_xyzw=(0, 0, 0, 1), predicted_phase=2)
+
     def test_rejects_non_finite_prediction(self):
         with self.assertRaises(ValueError):
             proposal_from_prediction(
