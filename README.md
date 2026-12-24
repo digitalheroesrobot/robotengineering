@@ -66,10 +66,22 @@ From the repository root, create a virtual environment and install the dependenc
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install numpy
-python -m unittest discover -s python_exercises -p "test_*.py" -v
+for pattern in \
+  "test_course_00*.py" \
+  "test_course_03*.py" \
+  "test_course_05*.py" \
+  "test_course_06*.py" \
+  "test_course_07*.py" \
+  "test_course_08*.py" \
+  "test_course_09*.py" \
+  "test_ai_robotics_courses_23_47.py" \
+  "test_practical_50_robotics.py"
+do
+  python -m unittest discover -s python_exercises -p "$pattern" -v || exit 1
+done
 ```
 
-Some course examples require optional packages or a sourced ROS 2 environment. Read each course's environment section before running it. A passing educational unit test validates only the tested behavior; it does not validate a complete robot cell or authorize hardware operation.
+Open3D's dedicated test suite is optional and requires installing Open3D separately (`test_course_02_open3d.py`). Some course examples also require optional packages or a sourced ROS 2 environment. Read each course's environment section before running it. A passing educational unit test validates only the tested behavior; it does not validate a complete robot cell or authorize hardware operation.
 
 ---
 
