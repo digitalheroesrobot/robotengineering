@@ -53,19 +53,40 @@ The detailed prerequisites and mapping are maintained in the [curriculum guide](
 
 ## Practical work
 
+- [Jupyter robotics reference laboratory](notebooks/robotics_reference_labs.ipynb) — runnable notebook demonstrations using the same reference implementation and Python 3.10.x environment as the automated tests.
+
 - [50 integrated robotics exercises](courses/practical_50_robotics_exercises.md) — Python reference answers and matching tests.
 - [Five AI robotics capstones](projects/ai_robotics_integrated_projects.md) — project pipelines, milestones, metrics, and safety boundaries.
 - [Complete robotics engineering crash course](courses/robotics_engineering_crash_course.md) — cross-disciplinary foundations and an integrated painting assignment.
 - [AI and Robotics Courses 23–47](courses/ai_robotics_courses_23_47.md) — AI foundations through reliability and assurance.
 
-## Running the lightweight reference tests
+## Python version and environment
 
-From the repository root, create a virtual environment and install the dependencies required by the specific lab. For the NumPy-based exercises:
+**Standard interpreter: Python 3.10.x** (the latest available 3.10 patch release is recommended). The automated reference-test workflow and the Jupyter laboratory use Python 3.10. Do not use Python 3.11+ as the baseline when reproducing the documented environment.
+
+From the repository root:
 
 ```bash
-python3 -m venv .venv
+python3.10 --version
+python3.10 -m venv .venv
 source .venv/bin/activate
-python -m pip install numpy
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+For the interactive Jupyter environment:
+
+```bash
+python -m pip install -r requirements-notebook.txt
+python -m ipykernel install --user --name robotics-py310 --display-name "Python 3.10 (Robotics)"
+jupyter lab
+```
+
+Open [the executable robotics reference notebook](notebooks/robotics_reference_labs.ipynb) in JupyterLab. Select the **Python 3.10 (Robotics)** kernel. The notebook imports the same tested reference functions used by the command-line exercises.
+
+## Running the lightweight reference tests
+
+Run from the repository root with the activated Python 3.10.x virtual environment. For the NumPy-based exercises:
 for pattern in \
   "test_course_00*.py" \
   "test_course_03*.py" \
