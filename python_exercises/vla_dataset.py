@@ -120,6 +120,7 @@ class VLADataset:
         self.rows: list[VLARow] = []
         last_time: dict[str, float] = {}
         seen_frames: set[tuple[str, str]] = set()
+        dataset_signature = None
         with manifest_path.open("r", encoding="utf-8") as stream:
             for line_number, line in enumerate(stream, 1):
                 if not line.strip():
@@ -127,6 +128,14 @@ class VLADataset:
                 try:
                     raw = json.loads(line)
                     row = parse_record(raw)
+                    signature = (row.robot_id, row.base_frame, row.tcp_frame,
+                                 len(row.joint_positions_rad), row.calibration_id)
+                    if dataset_signature is None:
+                        dataset_signature = signature
+                    elif signature != dataset_signature:
+                        raise DatasetValidationError(
+                            "one manifest must use one robot ID, frame pair, joint count, and calibration ID"
+                        )
                     key = (row.episode_id, row.frame_id)
                     if key in seen_frames:
                         raise DatasetValidationError("duplicate frame_id within episode")
