@@ -74,7 +74,6 @@ The repository retains its established course paths. The following stages descri
 ### Stage VI — Perception, AI, and computational acceleration
 
 - [From-Scratch AI and Robotics Engineering](../courses/from_scratch_ai_robotics_engineering.md) — 24 hands-on modules; OpenCV/PyTorch are permitted tools, while students implement and train the core models from random initialization.
-
 - [2026 Robotics, AI, and Embodied AI](../courses/robotics_ai_2026.md) — current university course synthesis and practical foundations for Transformers, robot learning, VLA, world models, sim-to-real, and safety.
 - [2026 AI and Robotics Jupyter lab](../notebooks/robotics_ai_2026_lab.ipynb) — NumPy-only executable lab and automated tests.
 - [AI and Robotics Courses 23–47](../courses/ai_robotics_courses_23_47.md)
@@ -82,7 +81,14 @@ The repository retains its established course paths. The following stages descri
 
 **Mastery evidence:** establish a deterministic baseline, measure data and model quality, report end-to-end latency, compare CPU and GPU implementations fairly, and independently validate learned or accelerated outputs.
 
-### Stage VII — Industrial application and integration
+### Stage VII — VLA and learned robot intelligence integration
+
+- [From-Scratch Vision-Language-Action Robot Project](../projects/from_scratch_vla_robot_project.md) — train a compact multimodal policy from random initialization and validate its proposed Cartesian actions through a separate deterministic robotics layer.
+- [VLA action contract reference implementation](../python_exercises/vla_action_contract.py) — typed proposal schema, freshness checks, frame/unit metadata, workspace bounds, and bounded pose-step validation.
+
+**Mastery evidence:** reproduce training from random initialization, keep held-out episodes separate, validate proposals, check IK and the complete collision-aware path, and report failure cases and latency.
+
+### Stage VIII — Industrial application and integration
 
 - [AT2 Painting Trajectory Timing, Dynamics, and Certification](../courses/practise_at2_painting_trajectory_certification.md)
 - [AT4 Timed Replay, Motion Preflight, and Simulation Execution](../courses/practise_at4_timed_replay_and_simulation_execution.md)
