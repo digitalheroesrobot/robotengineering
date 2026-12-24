@@ -50,6 +50,8 @@ def validate_and_plan(
     )
     if not contract.accepted:
         return GateResult(False, f"contract:{contract.reason}")
+    if proposal.phase == "stop":
+        return GateResult(True, "stop_requested")
     try:
         solution = solve_ik(proposal)
         if solution is None:
