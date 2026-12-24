@@ -11,7 +11,8 @@ class TestVLAInferenceAdapter(unittest.TestCase):
             predicted_position_delta_m=(0.01, -0.02, 0.03),
             predicted_quaternion_xyzw=(0.0, 0.0, 0.0, 1.0),
         )
-        for actual, expected in zip(proposal.position_m, (0.11, 0.18, 0.33)):\n            self.assertAlmostEqual(actual, expected)
+        for actual, expected in zip(proposal.position_m, (0.11, 0.18, 0.33)):
+            self.assertAlmostEqual(actual, expected)
         self.assertEqual(proposal.base_frame, "base")
 
     def test_phase_mapping_and_validation(self):
