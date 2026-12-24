@@ -26,6 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python -m compileall -q python_exercises/vla_*.py python_exercises/train_vla.py
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_reference_labs.ipynb
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_fundamentals_lab.ipynb
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_ai_2026_lab.ipynb
@@ -78,4 +79,5 @@ jobs:
       - name: Run from-scratch VLA model and evaluation tests
         working-directory: python_exercises
         run: |
+          python train_vla.py --help
           python -m unittest test_vla_model test_vla_evaluate -v
