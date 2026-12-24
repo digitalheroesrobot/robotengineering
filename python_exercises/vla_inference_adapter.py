@@ -14,6 +14,7 @@ def proposal_from_prediction(
     current_position_m,
     predicted_position_delta_m,
     predicted_quaternion_xyzw,
+    predicted_phase: int = 1,
 ) -> ActionProposal:
     """Compose relative translation with measured TCP position.
 
@@ -29,6 +30,8 @@ def proposal_from_prediction(
     values = current + delta + quaternion + (float(timestamp_s),)
     if not all(math.isfinite(value) for value in values):
         raise ValueError("prediction and metadata must be finite")
+    if predicted_phase not in (0, 1):
+        raise ValueError("predicted_phase must be 0 (stop) or 1 (continue)")
     target = tuple(current[i] + delta[i] for i in range(3))
     return ActionProposal(
         robot_id=robot_id,
@@ -37,4 +40,5 @@ def proposal_from_prediction(
         timestamp_s=float(timestamp_s),
         position_m=target,
         quaternion_xyzw=quaternion,
+        phase="stop" if predicted_phase == 0 else "move",
     )
