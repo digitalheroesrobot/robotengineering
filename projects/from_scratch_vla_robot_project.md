@@ -39,8 +39,7 @@ The first version predicts a bounded Cartesian target, not raw motor commands:
 
 - target position in metres, expressed in a named robot base frame (the reference model predicts a relative translation delta which the inference adapter composes with measured TCP position);
 - target orientation as a normalized quaternion;
-- optional short action chunk with a fixed horizon and explicit timestamps;
-- task/phase label and calibrated evaluation score.
+- explicit stop/continue task phase (0=stop, 1=continue);
 
 The initial implementation uses a single target pose plus an explicit stop/continue phase (0=stop, 1=continue). The predicted translation is a delta from the measured TCP position. Add multi-step action chunks only after single-step evaluation is reliable.
 
@@ -50,10 +49,10 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 
 1. Record image, instruction, joint state, TCP pose, target pose, robot model, calibration version, timestamp, episode ID, and stop/continue label.
 2. Keep one robot ID, base/TCP frame pair, joint count, and calibration ID per manifest; create separate datasets when these change.
-2. Store all poses with explicit parent/child frame names and SI units.
-3. Split train/validation/test by complete episode and preferably by physical object/session. Never randomly split adjacent frames from one demonstration.
-4. Exclude stale, malformed, uncalibrated, or safety-invalid demonstrations.
-5. Keep a small, human-inspected golden evaluation set.
+3. Store all poses with explicit parent/child frame names and SI units.
+4. Split train/validation/test by complete episode and preferably by physical object/session. Never randomly split adjacent frames from one demonstration.
+5. Exclude stale, malformed, uncalibrated, or safety-invalid demonstrations.
+6. Keep a small, human-inspected golden evaluation set.
 
 **Deliverable:** [dataset schema and training guide](vla_dataset_format.md), JSONL loader, calibration/frame checks, and episode-level split tests.
 
