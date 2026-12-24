@@ -64,7 +64,9 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 - Implement the Transformer attention/fusion block in student code; compare against PyTorch primitives only after the reference implementation passes tests.
 - Do not load pretrained weights or call hosted inference APIs.
 
-**Reference implementation:** `python_exercises/vla_model.py` implements a compact CNN, trainable token/position embeddings, explicit multi-head self-attention, residual Transformer blocks, multimodal fusion, and prediction heads from random initialization. `python_exercises/vla_tokenizer.py` provides the fitted vocabulary tokenizer.\n\n**Deliverable:** visual feature tests, tokenizer tests, attention tests, and an overfit-one-batch experiment.
+**Reference implementation:** `python_exercises/vla_model.py` implements a compact CNN, trainable token/position embeddings, explicit multi-head self-attention, residual Transformer blocks, multimodal fusion, and prediction heads from random initialization. `python_exercises/vla_tokenizer.py` provides the fitted vocabulary tokenizer.
+
+**Deliverable:** visual feature tests, tokenizer tests, attention tests, and an overfit-one-batch experiment.
 
 ### Milestone 3 — Robot-state encoder and action head
 
@@ -72,7 +74,7 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 - Fuse vision, language, and robot-state features.
 - Predict a bounded target position and normalized quaternion (or a 6D continuous rotation representation).
 - Train from random initialization using supervised demonstration targets.
-- Report position error in millimetres and orientation geodesic error in degrees.
+- Report position error in millimetres, orientation geodesic error in degrees, and stop/continue phase accuracy.
 - Compare against simple baselines: fixed target, image-centroid heuristic, and state-only MLP.
 
 **Reference implementation:** `python_exercises/vla_training.py`, `python_exercises/train_vla.py`, and `python_exercises/vla_evaluate.py` provide training, validation checkpoint selection, and held-out Cartesian metrics.\n\n**Deliverable:** reproducible training script, loss curves, held-out episode metrics, model card.
