@@ -84,7 +84,9 @@ The repository retains its established course paths. The following stages descri
 ### Stage VII — VLA and learned robot intelligence integration
 
 - [From-Scratch Vision-Language-Action Robot Project](../projects/from_scratch_vla_robot_project.md) — train a compact multimodal policy from random initialization and validate its proposed Cartesian actions through a separate deterministic robotics layer.
-- [VLA dataset schema and loader](../projects/vla_dataset_format.md) and [dataset implementation](../python_exercises/vla_dataset.py) — validated JSONL records, calibration/frame metadata, and episode-level splits.\n- [From-scratch tokenizer](../python_exercises/vla_tokenizer.py), [multimodal PyTorch policy](../python_exercises/vla_model.py), and [training entry point](../python_exercises/train_vla.py).\n- [VLA action contract](../python_exercises/vla_action_contract.py), [prediction adapter](../python_exercises/vla_inference_adapter.py), and [fail-closed simulation gate](../python_exercises/vla_simulation_gate.py) — deterministic proposal checks before IK and full-path validation.
+- [VLA dataset schema and loader](../projects/vla_dataset_format.md) and [dataset implementation](../python_exercises/vla_dataset.py) — validated JSONL records, calibration/frame metadata, and episode-level splits.
+- [From-scratch tokenizer](../python_exercises/vla_tokenizer.py), [multimodal PyTorch policy](../python_exercises/vla_model.py), and [training entry point](../python_exercises/train_vla.py).
+- [VLA action contract](../python_exercises/vla_action_contract.py), [prediction adapter](../python_exercises/vla_inference_adapter.py), and [fail-closed simulation gate](../python_exercises/vla_simulation_gate.py) — deterministic proposal checks before IK and full-path validation.
 
 **Mastery evidence:** reproduce training from random initialization, keep held-out episodes separate, validate proposals, check IK and the complete collision-aware path, and report failure cases and latency.
 
