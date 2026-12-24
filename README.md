@@ -53,6 +53,9 @@ The detailed prerequisites and mapping are maintained in the [curriculum guide](
 
 ## Practical work
 
+- [Robotics Fundamentals — 12-lecture series](courses/robotics_fundamentals_lecture_series.md) — mathematical, mechanical, kinematic, dynamic, sensing, and control foundations with a Python 3.10.x lab.
+- [Robotics Fundamentals Jupyter lab](notebooks/robotics_fundamentals_lab.ipynb) — executable companion notebook.
+
 - [Jupyter robotics reference laboratory](notebooks/robotics_reference_labs.ipynb) — runnable notebook demonstrations using the same reference implementation and Python 3.10.x environment as the automated tests.
 
 - [50 integrated robotics exercises](courses/practical_50_robotics_exercises.md) — Python reference answers and matching tests.
@@ -278,6 +281,18 @@ This course includes homogeneous transformation matrices, rotation and translati
 
 ---
 
+
+## 15. Robotics Fundamentals — Modern Lecture Series
+
+A structured 12-lecture introduction to robot mechanisms, mathematical foundations, spatial geometry, FK/IK, Jacobians, statics, dynamics, trajectories, control, sensing, and engineering validation.
+
+[Start the Robotics Fundamentals Lecture Series](courses/robotics_fundamentals_lecture_series.md)
+
+**Python lab:** python_exercises/course_01_robotics_fundamentals.py
+
+**Automated tests:** python_exercises/test_course_01_robotics_fundamentals.py
+
+**Jupyter lab:** notebooks/robotics_fundamentals_lab.ipynb
 
 ## 13. Complete Robotics Engineering Crash Course
 

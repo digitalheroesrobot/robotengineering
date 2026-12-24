@@ -29,6 +29,8 @@ The repository retains its established course paths. The following stages descri
 
 **Prerequisites:** basic algebra and programming familiarity; calculus and linear algebra should be studied alongside the early robotics material.
 
+- [Robotics Fundamentals — 12-lecture series](../courses/robotics_fundamentals_lecture_series.md) — sequenced foundations from robot mechanisms and mathematics through kinematics, dynamics, control, sensing, and validation.
+- [Robotics Fundamentals Jupyter lab](../notebooks/robotics_fundamentals_lab.ipynb) — executable Python 3.10.x examples and verification.
 - [Complete Robotics Engineering Crash Course](../courses/robotics_engineering_crash_course.md) — broad orientation and introductory mathematical models.
 - [Coordinate-Frame Transformations](../courses/coordinate_frame_transformations.md) — homogeneous transforms and frame composition.
 - [RPY and Quaternion practice](../python_exercises/course_05_rpy_quaternion.py) — executable orientation exercises and tests.
