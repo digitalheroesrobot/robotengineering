@@ -27,7 +27,11 @@ def scaled_dot_product_attention(query, key, value, mask=None):
         if m.shape != scores.shape or np.any(np.all(m, axis=1)):
             raise ValueError("mask must match attention scores and leave each row unmasked")
         scores = np.where(m, -np.inf, scores)
-    weights = softmax(scores)
+    # Masked scores contain -inf by design; normalize them without passing
+    # those sentinel values through softmax(), which correctly rejects non-finite input.
+    row_max = np.max(scores, axis=1, keepdims=True)
+    exp_scores = np.exp(scores - row_max)
+    weights = exp_scores / np.sum(exp_scores, axis=1, keepdims=True)
     return weights @ v, weights
 
 
