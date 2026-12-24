@@ -19,7 +19,7 @@ _REQUIRED = {
     "instruction", "robot_id", "base_frame", "tcp_frame", "joint_positions_rad",
     "current_tcp_position_m", "current_tcp_quaternion_xyzw",
     "target_tcp_position_m", "target_tcp_quaternion_xyzw",
-    "calibration_id",
+    "calibration_id", "target_phase",
 }
 
 
@@ -44,6 +44,7 @@ class VLARow:
     target_tcp_position_m: tuple[float, float, float]
     target_tcp_quaternion_xyzw: tuple[float, float, float, float]
     calibration_id: str
+    target_phase: int
 
 
 def _finite_vector(value: Any, length: Optional[int], field: str) -> tuple[float, ...]:
@@ -78,6 +79,9 @@ def parse_record(record: Any) -> VLARow:
         norm = math.sqrt(sum(x * x for x in quat))
         if norm < 1e-8 or abs(norm - 1.0) > 1e-3:
             raise DatasetValidationError(f"{name} must be normalized (xyzw)")
+    phase = record["target_phase"]
+    if isinstance(phase, bool) or phase not in (0, 1):
+        raise DatasetValidationError("target_phase must be 0 (stop) or 1 (continue)")
     return VLARow(
         schema_version=SCHEMA_VERSION,
         episode_id=record["episode_id"], frame_id=record["frame_id"],
@@ -89,6 +93,7 @@ def parse_record(record: Any) -> VLARow:
         current_tcp_quaternion_xyzw=current_q,
         target_tcp_position_m=_finite_vector(record["target_tcp_position_m"], 3, "target_tcp_position_m"),
         target_tcp_quaternion_xyzw=target_q, calibration_id=record["calibration_id"],
+        target_phase=int(phase),
     )
 
 
