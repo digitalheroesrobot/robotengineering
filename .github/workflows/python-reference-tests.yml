@@ -26,7 +26,6 @@ jobs:
         run: |
           set -euo pipefail
           python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_reference_labs.ipynb
-          python -m jupyter nbconvert --to notebook --execute --inplace notebooks/robotics_reference_labs.ipynb
           for pattern in \
             "test_course_00*.py" \
             "test_course_03*.py" \
