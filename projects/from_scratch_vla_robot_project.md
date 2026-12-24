@@ -19,7 +19,7 @@ The model is a learned proposal generator, not a safety controller or motion pla
   -> student-built visual encoder
   -> student-built tokenizer + language embedding
   -> robot-state encoder
-  -> multimodal fusion / cross-attention
+  -> text self-attention + multimodal feature fusion
   -> single-step Cartesian action prediction head
   -> typed action proposal
   -> deterministic action contract
