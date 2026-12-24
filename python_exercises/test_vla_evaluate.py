@@ -8,7 +8,7 @@ except ImportError:
 
 
 @unittest.skipIf(torch is None, "PyTorch is an optional dependency")
-class FakePolicy(torch.nn.Module):
+class FakePolicy(torch.nn.Module if torch is not None else object):
     def forward(self, images, tokens, state):
         batch = images.shape[0]
         return {
