@@ -48,7 +48,7 @@ The initial implementation uses a single target pose plus an explicit stop/conti
 
 ### Milestone 1 — Dataset and coordinate conventions
 
-1. Record image, instruction, joint state, TCP pose, target pose, robot model, calibration version, timestamp, and episode ID.
+1. Record image, instruction, joint state, TCP pose, target pose, robot model, calibration version, timestamp, episode ID, and stop/continue label.\n2. Keep one robot ID, base/TCP frame pair, joint count, and calibration ID per manifest; create separate datasets when these change.
 2. Store all poses with explicit parent/child frame names and SI units.
 3. Split train/validation/test by complete episode and preferably by physical object/session. Never randomly split adjacent frames from one demonstration.
 4. Exclude stale, malformed, uncalibrated, or safety-invalid demonstrations.
