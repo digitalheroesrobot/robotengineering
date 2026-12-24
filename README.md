@@ -1,3 +1,84 @@
+# Robotics Engineering — Academic Curriculum and Laboratory
+
+[![Curriculum](https://img.shields.io/badge/curriculum-undergraduate%20%2B%20graduate-blue)](curriculum/README.md)
+[![Language](https://img.shields.io/badge/language-Python%20%7C%20C%2B%2B-informational)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+A structured, engineering-first learning repository for robotics. The curriculum connects mathematical foundations, robot modeling, kinematics, motion planning, dynamics, control, perception, AI, industrial integration, and a validated robotic-painting application.
+
+> **Academic scope note:** This is an independent educational curriculum, not an accredited university programme or a claim of equivalence to any named institution. Course depth, learning outcomes, prerequisites, assessments, and engineering limitations are documented so instructors and students can evaluate the material transparently.
+
+## Start here
+
+- **[Academic curriculum map](curriculum/README.md)** — programme structure, learning progression, prerequisites, and course-to-resource mapping.
+- **[Course authoring standard](curriculum/course_template.md)** — consistent structure for lectures, derivations, code labs, exercises, and instructor material.
+- **[Assessment and validation framework](curriculum/assessment_and_validation.md)** — reproducible lab expectations, assessment rubrics, testing, and project evaluation.
+- **[Technical accuracy and safety policy](curriculum/technical_accuracy_and_safety.md)** — assumptions, evidence, limitations, and the boundary between education, simulation, and hardware operation.
+
+## Programme structure
+
+| Stage | Academic focus | Existing repository resources |
+|---|---|---|
+| I. Mathematical and computational foundations | Python, linear algebra, calculus, numerical methods, 3D geometry | Robotics foundations crash course; coordinate-frame transformations; RPY/quaternions; Python practice |
+| II. Robot modeling and spatial reasoning | CAD, URDF, Xacro, SRDF, transforms, calibration, TCP/tool frames | Robot modeling; coordinate-frame transformations; calibration; Open3D |
+| III. Core robot kinematics | Forward/inverse kinematics, Jacobians, redundancy, singularities | Robotics foundations; advanced algorithms; redundant motion control |
+| IV. Planning and trajectory generation | Configuration space, sampling-based planning, Cartesian paths, timing, collision checking | Cartesian path planning; trajectory generation; collision detection and avoidance |
+| V. Dynamics and control | Rigid-body dynamics, torque, PID, operational-space concepts, constraints | Robot dynamics and advanced torque control; advanced motion control |
+| VI. Robotics software and systems | Python/C++, ROS 2, MoveIt 2, simulation, Qt interfaces, multi-robot integration | ROS 2/MoveIt 2; URDF/Xacro/SRDF; Qt HUD; multi-robot cell integration |
+| VII. Perception and intelligent robotics | Point clouds, vision, pose estimation, sensor fusion, learning, AI reliability | Open3D; AI and Robotics Courses 23–47 |
+| VIII. Industrial robotics and research practice | Conveyor painting, process constraints, validation, GPU performance, integrated projects | AT2, AT4, ATX practice courses; GPU engineering; 50 exercises; capstones |
+
+### Recommended learning sequence
+
+1. Establish Python, mathematical notation, units, and coordinate-frame conventions.
+2. Build and inspect a correct robot description before relying on its kinematics.
+3. Derive and test FK, IK, Jacobians, and orientation representations.
+4. Separate geometric paths from time-parameterized trajectories.
+5. Study collision-aware planning, calibration, dynamics, and control.
+6. Integrate the algorithms with ROS 2, MoveIt 2, sensors, and simulation.
+7. Add perception and AI as measured, testable components with explicit uncertainty.
+8. Complete the industrial painting exercises and integrated capstones.
+
+The detailed prerequisites and mapping are maintained in the [curriculum guide](curriculum/README.md). The course documents remain at their established paths so existing links and references continue to work.
+
+## Teaching and engineering principles
+
+- **Derive before using:** explain the mathematical model and assumptions behind an algorithm.
+- **Frame and unit discipline:** every spatial quantity must have an explicit frame, unit, and convention.
+- **Reproducible computation:** provide runnable examples, deterministic tests where practical, and stated dependencies.
+- **Independent verification:** check numerical outputs with residuals, invariants, round trips, and independent methods.
+- **Failure-aware engineering:** teach singularities, unreachable targets, stale sensor data, collisions, numerical conditioning, and recovery.
+- **No false guarantees:** an IK result is not a path certificate; a planned path is not an execution result; simulation is not hardware certification.
+- **Safety by architecture:** AI proposals and ordinary application code must not bypass controller limits or independent safety functions.
+
+## Practical work
+
+- [50 integrated robotics exercises](courses/practical_50_robotics_exercises.md) — Python reference answers and matching tests.
+- [Five AI robotics capstones](projects/ai_robotics_integrated_projects.md) — project pipelines, milestones, metrics, and safety boundaries.
+- [Complete robotics engineering crash course](courses/robotics_engineering_crash_course.md) — cross-disciplinary foundations and an integrated painting assignment.
+- [AI and Robotics Courses 23–47](courses/ai_robotics_courses_23_47.md) — AI foundations through reliability and assurance.
+
+## Running the lightweight reference tests
+
+From the repository root, create a virtual environment and install the dependencies required by the specific lab. For the NumPy-based exercises:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy
+python -m unittest discover -s python_exercises -p "test_*.py" -v
+```
+
+Some course examples require optional packages or a sourced ROS 2 environment. Read each course's environment section before running it. A passing educational unit test validates only the tested behavior; it does not validate a complete robot cell or authorize hardware operation.
+
+---
+
+## Existing detailed course index and teaching material (preserved)
+
+The original README content follows this line without removal. The academic front matter above adds a coherent entry point; the detailed explanations, examples, images, course links, and existing material below are retained.
+
+---
+
 # robotengineering
 This is basic course of a robot engineering.
 
