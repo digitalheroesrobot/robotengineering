@@ -64,7 +64,17 @@ class TestFiftyPracticalRoboticsAnswers(unittest.TestCase):
     def test_46_at2_limits(self): self.assertTrue(r.ex46_at2_joint_limit_check([0],[.1],[.2],[-1],[1],[1],[1])["pass"])
     def test_47_hermite(self): self.assertTrue(np.allclose(r.ex47_cubic_hermite([0],[0],[1],[0],1,0),[0]))
     def test_48_phase_boundary(self): self.assertTrue(r.ex48_phase_boundary_check([0,1],[[0],[0]],[[0],[0]])["position_continuous"])
-    def test_49_batched_fk(self): self.assertTrue(np.allclose(r.ex49_batched_fk_2r([[0,0],[np.pi/2,0]]),[[2,0],[0,2]],atol=1e-8))
+    def test_48_phase_boundary(self):
+        result = r.ex48_phase_boundary_check([0, 1], [[0], [0]], [[0], [0]])
+        self.assertTrue(result["position_continuous"])
+        self.assertTrue(result["velocity_continuous"])
+        with self.assertRaises(ValueError):
+            r.ex48_phase_boundary_check([0, 0], [[0], [0]], [[0], [0]])
+    def test_49_batched_fk(self):
+        self.assertTrue(np.allclose(r.ex49_batched_fk_2r([[0, 0], [np.pi / 2, 0]]), [[2, 0], [0, 2]], atol=1e-8))
+        self.assertEqual(r.ex49_batched_fk_2r(np.empty((0, 2))).shape, (0, 2))
+        with self.assertRaises(ValueError):
+            r.ex49_batched_fk_2r([[np.nan, 0]])
     def test_50_benchmark(self): self.assertAlmostEqual(r.ex50_benchmark_speedup(2,1)["speedup"],2)
 
 if __name__ == "__main__": unittest.main()
