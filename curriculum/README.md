@@ -73,6 +73,8 @@ The repository retains its established course paths. The following stages descri
 
 ### Stage VI — Perception, AI, and computational acceleration
 
+- [From-Scratch AI and Robotics Engineering](../courses/from_scratch_ai_robotics_engineering.md) — 24 hands-on modules; OpenCV/PyTorch are permitted tools, while students implement and train the core models from random initialization.
+
 - [2026 Robotics, AI, and Embodied AI](../courses/robotics_ai_2026.md) — current university course synthesis and practical foundations for Transformers, robot learning, VLA, world models, sim-to-real, and safety.
 - [2026 AI and Robotics Jupyter lab](../notebooks/robotics_ai_2026_lab.ipynb) — NumPy-only executable lab and automated tests.
 - [AI and Robotics Courses 23–47](../courses/ai_robotics_courses_23_47.md)
